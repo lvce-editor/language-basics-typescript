@@ -16,6 +16,8 @@ export const test = async ({
   concat(...items: (T | ConcatArray<T>)[]): T[];
   /** Returns the index of the first occurrence of a value in an array. */
   indexOf(searchElement: T, fromIndex?: number): number;
+  sort(compareFn?: (a: T, b: T) => number): this;
+  splice(start: number, deleteCount?: number): T[];
 }
 `
   )
@@ -26,10 +28,11 @@ export const test = async ({
   await expect(Locator('.Token.Type', { hasText: 'ConcatArray' })).toHaveText(
     'ConcatArray'
   )
-  await expect(
-    Locator('.Token.Comment', { hasText: 'Returns the index' })
-  ).toHaveCount(1)
+  await expect(Locator('.Token.Comment', { hasText: '*/' })).toHaveCount(1)
   await expect(Locator('.Token.Function', { hasText: 'indexOf' })).toHaveText(
     'indexOf'
+  )
+  await expect(Locator('.Token.Function', { hasText: 'splice' })).toHaveText(
+    'splice'
   )
 }
