@@ -1254,6 +1254,8 @@ export const tokenizeLine = (line, lineState) => {
           if (
             RE_PARENTHESIZED_FUNCTION_ARRAY_TYPE.test(part) ||
             RE_PARENTHESIZED_UNION_ARRAY.test(part) ||
+            (stack.at(-1) === State.InsideMethodParameters &&
+              RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS.test(part)) ||
             (RE_READONLY_PARENTHESIZED_ARRAY_START.test(line.slice(0, index)) &&
               (RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS.test(part) ||
                 /^\(\s*$/.test(part)))
@@ -1262,7 +1264,9 @@ export const tokenizeLine = (line, lineState) => {
             state = State.BeforeType
             stack.push(State.AfterParenthesizedType)
           } else if (
-            stack.at(-1) === State.AfterParenthesizedType &&
+            (stack.at(-1) === State.AfterParenthesizedType ||
+              (stack.at(-1) === State.InsideMethodParameters &&
+                stack.at(-2) === State.InsideTypeObject)) &&
             RE_INLINE_FUNCTION_TYPE.test(part)
           ) {
             state = State.InsideMethodParameters
@@ -1722,7 +1726,8 @@ export const tokenizeLine = (line, lineState) => {
           } else if (
             stack.at(-1) === State.InsideMethodParameters &&
             (isGenericArrowFunctionParameters ||
-              RE_FUNCTION_PARAMETER_END.test(part))
+              RE_FUNCTION_PARAMETER_END.test(part) ||
+              (stack.at(-2) === State.InsideTypeObject && /^\)\s*:/.test(part)))
           ) {
             stack.pop()
             state = State.AfterMethodParameters
@@ -2524,6 +2529,10 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Comment
           state = State.InsideBlockComment
           stack.push(State.InsideTypeObject)
+        } else if ((next = part.match(/^new\b(?=\s*<)/))) {
+          token = TokenType.KeywordNew
+          state = State.AfterMethodName
+          stack.push(State.InsideTypeObject)
         } else if (
           (next = part.match(RE_METHOD_NAME)) ||
           (next = part.match(RE_OPTIONAL_CALLBACK_NAME))
@@ -2595,6 +2604,10 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Punctuation
           state = State.InsideMethodParameters
           // stack.push()
+        } else if ((next = part.match(RE_ANGLE_OPEN))) {
+          token = TokenType.Punctuation
+          state = State.InsideGeneric
+          stack.push(State.AfterMethodName)
         } else if ((next = part.match(RE_COLON_OPTIONAL))) {
           token = TokenType.Punctuation
           state = State.AfterMethodName
