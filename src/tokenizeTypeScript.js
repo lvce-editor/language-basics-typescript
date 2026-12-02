@@ -3524,7 +3524,9 @@ export const tokenizeLine = (line, lineState) => {
           stack.push(state)
           token = TokenType.Comment
           state = State.InsideBlockComment
-        } else if ((next = part.match(RE_AMPERSAND))) {
+        } else if (
+          (next = part.match(RE_AMPERSAND) || part.match(RE_EXCLAMATION_MARK))
+        ) {
           token = TokenType.Punctuation
           state = State.InsideReturnObject
         } else if ((next = part.match(RE_QUESTION_MARK))) {
