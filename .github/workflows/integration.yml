@@ -121,3 +121,7 @@ jobs:
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-standard-library-declarations
         shell: bash
+      - name: Test TypeScript inline object types on destructured async arrow parameters
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-async-arrow-inline-object-parameter
+        shell: bash
