@@ -352,8 +352,7 @@ const RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS =
   /^\((?=[^)]*\|)[^)]*\)\s*\[/
 const RE_READONLY_PARENTHESIZED_ARRAY_START = /:\s*readonly\s*$/
 const RE_FUNCTION_PARAMETER_END = /^\)\s*=>/
-const RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER =
-  /^\{\s*(?=[^}]*\w+\s*=\s*[^,}]+)[^}]+\}\s*:\s*[\w$]+/
+const RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER = /^\{[^}]+\}\s*:\s*(?:[\w$]|\{)/
 const RE_FUNCTION_TYPE_ALIAS =
   /^\s*(?:export\s+)?type\s+\w+(?:\s*<[^>]+>)?\s*=\s*(?:<[^>]+>\s*)?\([^)]*\)\s*=>/
 const RE_AMBIENT_FUNCTION_TYPE_DECLARATION =
@@ -1714,7 +1713,14 @@ export const tokenizeLine = (line, lineState) => {
           ) {
             stack.pop()
           }
-          if (stack.at(-1) === State.AfterParenthesizedType) {
+          if (
+            isTypeAssertion &&
+            stack.every((entry) => entry === State.AfterType)
+          ) {
+            stack.length = 0
+            isTypeAssertion = false
+            state = State.TopLevelContent
+          } else if (stack.at(-1) === State.AfterParenthesizedType) {
             stack.pop()
             state = State.AfterType
           } else if (
@@ -2728,6 +2734,12 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_ROUND_CLOSE))) {
           token = TokenType.Punctuation
           state = State.AfterMethodParameters
+        } else if (
+          isAsyncArrowFunctionParameters &&
+          RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER.test(part)
+        ) {
+          state = State.InsideMethodParameters
+          continue
         } else {
           hasArrowFunctionParameterDefaultValue = false
           isArrowFunctionParameters = false
@@ -2793,7 +2805,8 @@ export const tokenizeLine = (line, lineState) => {
         break
       case State.InsideMethodParametersAfterVariableName:
         if (
-          destructuredFunctionTypeParameterDepth > 0 &&
+          (destructuredFunctionTypeParameterDepth > 0 ||
+            arrowFunctionParameterObjectDepth > 0) &&
           (next = part.match(RE_WHITESPACE))
         ) {
           token = TokenType.Whitespace
