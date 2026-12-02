@@ -133,3 +133,7 @@ jobs:
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-if-after-object-union
         shell: bash
+      - name: Test TypeScript negated conditional spread highlighting
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-negated-conditional-spread
+        shell: bash

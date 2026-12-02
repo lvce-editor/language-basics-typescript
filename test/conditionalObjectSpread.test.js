@@ -62,3 +62,30 @@ for (const expression of [
     )
   })
 }
+
+test('highlights a negated conditional spread in a returned array object', () => {
+  const tokens = getTokens(`const createInput = (textInput = false) => {
+  return [
+    {
+      ...(!textInput && { ariaAutoComplete: 'list', ariaExpanded: true, role: AriaRoles.ComboBox }),
+      spellcheck: false,
+    },
+  ]
+}`)
+  assert.deepEqual(
+    tokens.filter(([type]) => type === 'Text'),
+    []
+  )
+  for (const [type, value] of [
+    ['Punctuation', '!'],
+    ['VariableName', 'ariaAutoComplete'],
+    ['String', 'list'],
+    ['LanguageConstant', 'true'],
+    ['VariableName', 'ComboBox'],
+  ]) {
+    assert.ok(
+      tokens.some(([kind, text]) => kind === type && text === value),
+      `Expected ${type} for ${value}`
+    )
+  }
+})
