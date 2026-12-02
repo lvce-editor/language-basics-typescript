@@ -2298,7 +2298,11 @@ Whitespace
 TypePrimitive
 Punctuation
 Punctuation
-Text
+Punctuation
+Whitespace
+Punctuation
+Whitespace
+Punctuation
 NewLine
 Whitespace
 Keyword
