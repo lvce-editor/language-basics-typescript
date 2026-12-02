@@ -1220,7 +1220,9 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.TypePrimitive
           state =
             stack.at(-1) === State.AfterArrowFunctionReturnType ||
-            stack.at(-1) === State.AfterParenthesizedType
+            stack.at(-1) === State.AfterParenthesizedType ||
+            (isGenericArrowFunctionParameters &&
+              stack.at(-1) === State.InsideMethodParameters)
               ? State.AfterType
               : stack.pop() || State.AfterType
         } else if ((next = part.match(RE_BUILTIN_CLASS))) {
@@ -1526,9 +1528,11 @@ export const tokenizeLine = (line, lineState) => {
           }
           if (
             stack.at(-1) === State.AfterTypeExpression &&
-            stack.at(-2) === State.InsideTypeObject
+            (stack.at(-2) === State.InsideTypeObject ||
+              (isGenericArrowFunctionParameters &&
+                stack.at(-2) === State.InsideMethodParameters))
           ) {
-            // The property function's parameter list is complete before its return type.
+            // Resume the enclosing parameter or property after the function type.
             stack.pop()
           }
           state = State.BeforeType
