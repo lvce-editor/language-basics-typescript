@@ -2514,6 +2514,16 @@ export const tokenizeLine = (line, lineState) => {
           state = State.InsideBlockComment
         } else if ((next = part.match(RE_LINE_COMMENT))) {
           token = TokenType.Comment
+        } else if (
+          lineState.state === State.AfterTypeObject &&
+          /^if\s*\(/.test(part) &&
+          stack.every((entry) => entry === State.AfterType)
+        ) {
+          // A new if statement ends the type; discard any pending suffixes.
+          stack = []
+          isTypeAssertion = false
+          state = State.TopLevelContent
+          continue
         } else {
           if (isTypeAssertion) {
             isTypeAssertion = false
