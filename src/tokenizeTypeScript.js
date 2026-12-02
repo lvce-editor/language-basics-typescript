@@ -68,6 +68,7 @@ const State = {
   AfterTypeObject: 65,
   AfterFunctionName: 66,
   InsideReturnObjectValueArray: 67,
+  AfterReturnObjectValuePropertyDot: 68,
 }
 
 /**
@@ -2923,9 +2924,9 @@ export const tokenizeLine = (line, lineState) => {
         }
         break
       case State.AfterPropertyDot:
+      case State.AfterReturnObjectValuePropertyDot:
         if ((next = part.match(RE_WHITESPACE))) {
           token = TokenType.Whitespace
-          state = State.AfterPropertyDot
         } else if ((next = part.match(RE_GENERIC_FUNCTION_CALL_NAME))) {
           token = TokenType.FunctionName
           state = State.BeforeGenericCallTypeArguments
@@ -2934,8 +2935,11 @@ export const tokenizeLine = (line, lineState) => {
           state = State.TopLevelContent
         } else if ((next = part.match(RE_VARIABLE_NAME))) {
           token = TokenType.VariableName
+          // The parentheses around a spread do not enclose this property's value.
           state =
-            parenthesisDepth === 0 &&
+            (parenthesisDepth === 0 ||
+              (state === State.AfterReturnObjectValuePropertyDot &&
+                stack.at(-2) === State.InsideReturnObject)) &&
             stack.at(-1) === State.InsideReturnObjectValue
               ? stack.pop()
               : State.TopLevelContent
@@ -3603,7 +3607,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_DOT))) {
           stack.push(State.InsideReturnObjectValue)
           token = TokenType.Punctuation
-          state = State.AfterPropertyDot
+          state = State.AfterReturnObjectValuePropertyDot
         } else if ((next = part.match(RE_ANGLE_OPEN))) {
           token = TokenType.Punctuation
           state = State.InsideReturnObjectValue
