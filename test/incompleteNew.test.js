@@ -77,3 +77,22 @@ test('keeps constructor continuation after a comment following new', () => {
     lines[2].some(([type, text]) => type === 'Class' && text === 'Float32Array')
   )
 })
+
+test('highlights new after a spread in an array initializer', () => {
+  const [initializer, property] = tokenize(
+    `const depths = [...new Set(visibleWorkers.map((worker) => worker.depth).filter((depth) => depth > 1))]
+const property = object.new`
+  )
+
+  assert.deepEqual(
+    initializer.filter(([, text]) => text === 'new' || text === 'Set'),
+    [
+      ['KeywordNew', 'new'],
+      ['Class', 'Set'],
+    ]
+  )
+  assert.deepEqual(
+    property.filter(([, text]) => text === 'new'),
+    [['VariableName', 'new']]
+  )
+})

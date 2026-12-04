@@ -33,9 +33,7 @@ NewLine
 Punctuation
 NewLine
 Punctuation
-Punctuation
-Punctuation
-VariableName
+KeywordNew
 Whitespace
 Class
 Punctuation

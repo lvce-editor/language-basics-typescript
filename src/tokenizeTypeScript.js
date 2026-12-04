@@ -327,6 +327,7 @@ const RE_KEYWORD_FROM = /^from\b/
 const RE_KEYWORD_GLOBAL = /^global\b/
 const RE_SHEBANG = /^\#\!\/.*/
 const RE_SPREAD = /^\.\.\./
+const RE_SPREAD_BEFORE_NEW = /^\.\.\.(?=\s*new(?![\w$]))/
 const RE_BUILTIN_CLASS =
   /^(?:Array|Object|Promise|ArrayBuffer|URL|URLSearchParams|WebSocket|FileSystemHandle|FileSystemFileHandle|Function|StorageEvent|MessageEvent|MessageChannel|Int32Array|Uint32Array|Uint8Array|Uint8ClampedArray|Boolean|String|Error|Set|RegExp|Map|WeakMap|RangeError|Date|DOMMatrixReadOnly(?!\s*:)|Headers|Response|Request|Cache|Buffer|MessagePort|FileHandle|X509Certificate|Blob|File|ImageData|HTMLElement|MutationRecord|HTMLVideoElement)\b/
 
@@ -961,6 +962,9 @@ export const tokenizeLine = (line, lineState) => {
           }
         } else if ((next = part.match(RE_NUMERIC_2))) {
           token = TokenType.Numeric
+          state = State.TopLevelContent
+        } else if ((next = part.match(RE_SPREAD_BEFORE_NEW))) {
+          token = TokenType.Punctuation
           state = State.TopLevelContent
         } else if (
           stack.includes(State.InsideReturnObjectValueArray) &&
