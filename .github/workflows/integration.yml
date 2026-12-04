@@ -145,3 +145,7 @@ jobs:
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-new-array-spread
         shell: bash
+      - name: Test TypeScript aliases after readonly tuple arrays
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-readonly-tuple-array-alias
+        shell: bash
