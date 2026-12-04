@@ -1365,13 +1365,18 @@ export const tokenizeLine = (line, lineState) => {
       case State.InsideTypeExpression:
         if ((next = part.match(RE_ROUND_CLOSE))) {
           token = TokenType.Punctuation
+          state = State.AfterTypeExpression
           if (
             isReadonlyTupleType &&
             stack.at(-1) === State.AfterTypeExpression
           ) {
             stack.pop()
+            if (stack.length === 0) {
+              // Resume ordinary type parsing for suffixes and the next declaration.
+              isReadonlyTupleType = false
+              state = State.AfterType
+            }
           }
-          state = State.AfterTypeExpression
         } else if ((next = part.match(RE_ANGLE_OPEN))) {
           stack.push(State.InsideTypeExpression)
           token = TokenType.Punctuation
