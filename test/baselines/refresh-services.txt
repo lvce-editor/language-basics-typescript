@@ -208,9 +208,13 @@ NewLine
 Whitespace
 Punctuation
 Whitespace
-Type
+KeywordControl
 Whitespace
-Text
+Punctuation
+VariableName
+Punctuation
+Whitespace
+Punctuation
 NewLine
 Whitespace
 KeywordReturn

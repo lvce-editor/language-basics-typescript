@@ -137,3 +137,7 @@ jobs:
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-negated-conditional-spread
         shell: bash
+      - name: Test TypeScript catch highlighting after an array type
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-catch-after-array-type
+        shell: bash

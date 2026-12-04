@@ -77,5 +77,19 @@ for (const [language, tokenizer] of [
         ([type, text]) => type === 'KeywordReturn' && text === 'return'
       )
     )
+    assert.deepEqual(
+      tokens.filter(([, text]) => text === 'try' || text === 'catch'),
+      [
+        ['KeywordControl', 'try'],
+        ['KeywordControl', 'catch'],
+        ['KeywordControl', 'try'],
+        ['KeywordControl', 'catch'],
+      ]
+    )
+    assert.ok(
+      tokensByLine[15].some(
+        ([type, text]) => type === 'VariableName' && text === 'error'
+      )
+    )
   })
 }
