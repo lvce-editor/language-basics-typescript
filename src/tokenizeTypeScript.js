@@ -1934,6 +1934,11 @@ export const tokenizeLine = (line, lineState) => {
             case 'throw':
             case 'try':
             case 'while':
+              // A control statement ends the preceding type. Its block must
+              // not restore an array or generic type suffix when it closes.
+              while (stack.at(-1) === State.AfterType) {
+                stack.pop()
+              }
               token = TokenType.KeywordControl
               state = State.TopLevelContent
               break
