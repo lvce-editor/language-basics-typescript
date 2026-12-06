@@ -37,7 +37,7 @@ Punctuation
 Whitespace
 TypePrimitive
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
@@ -96,7 +96,7 @@ Punctuation
 Whitespace
 TypePrimitive
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation

@@ -212,9 +212,9 @@ NewLine
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
-Type
+Class
 Punctuation
 TypePrimitive
 Punctuation
@@ -224,9 +224,9 @@ Punctuation
 Whitespace
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
-VariableName
+Type
 Punctuation
 NewLine
 Whitespace

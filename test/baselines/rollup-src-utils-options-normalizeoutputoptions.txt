@@ -3566,7 +3566,9 @@ Punctuation
 String
 Punctuation
 NewLine
-String
+Whitespace
+Punctuation
+Punctuation
 Punctuation
 Punctuation
 NewLine

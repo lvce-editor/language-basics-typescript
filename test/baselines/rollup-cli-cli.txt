@@ -172,7 +172,11 @@ Punctuation
 Punctuation
 String
 Punctuation
-String
+Punctuation
+Whitespace
+VariableName
+Punctuation
+Punctuation
 String
 Punctuation
 Punctuation

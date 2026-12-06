@@ -50,7 +50,7 @@ Type
 Punctuation
 VariableName
 Punctuation
-VariableName
+Type
 Punctuation
 Whitespace
 Punctuation

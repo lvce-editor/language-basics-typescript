@@ -666,10 +666,10 @@ Whitespace
 TypePrimitive
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Punctuation
 Punctuation
 Punctuation

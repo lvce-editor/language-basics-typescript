@@ -96,7 +96,7 @@ Punctuation
 Type
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 NewLine

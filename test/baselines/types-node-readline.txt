@@ -2431,7 +2431,7 @@ TypePrimitive
 Whitespace
 Punctuation
 Whitespace
-VariableName
+Class
 Punctuation
 Whitespace
 VariableName

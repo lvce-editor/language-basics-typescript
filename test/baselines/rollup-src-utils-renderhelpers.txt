@@ -194,7 +194,7 @@ TypePrimitive
 Punctuation
 NewLine
 Whitespace
-Function
+VariableName
 Punctuation
 Whitespace
 Punctuation

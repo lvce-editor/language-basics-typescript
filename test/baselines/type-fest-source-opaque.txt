@@ -5,7 +5,7 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 TypePrimitive
 Punctuation
@@ -301,7 +301,7 @@ NewLine
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
@@ -676,7 +676,7 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation

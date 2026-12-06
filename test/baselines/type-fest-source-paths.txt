@@ -171,7 +171,7 @@ NewLine
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Whitespace
@@ -187,9 +187,9 @@ Punctuation
 Whitespace
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
-VariableName
+TypePrimitive
 Punctuation
 NewLine
 Whitespace
@@ -325,7 +325,7 @@ NewLine
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Whitespace
@@ -334,7 +334,7 @@ Whitespace
 KeywordModifier
 Whitespace
 Punctuation
-Text
+Punctuation
 NewLine
 Whitespace
 Punctuation

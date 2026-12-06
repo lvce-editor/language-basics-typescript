@@ -140,9 +140,9 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
-Type
+Class
 Whitespace
 Punctuation
 Whitespace

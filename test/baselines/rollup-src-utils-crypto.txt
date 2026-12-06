@@ -62,13 +62,12 @@ TypePrimitive
 Whitespace
 Punctuation
 Whitespace
-VariableName
+Class
 Punctuation
 Whitespace
 Punctuation
-Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Punctuation
 NewLine
 NewLine

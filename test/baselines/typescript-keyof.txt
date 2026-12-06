@@ -41,9 +41,9 @@ Type
 Whitespace
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
-Type
+Class
 Punctuation
 NewLine
 NewLine
@@ -152,7 +152,13 @@ Whitespace
 Punctuation
 Whitespace
 Punctuation
-Text
+Punctuation
+Punctuation
+Punctuation
+String
+Punctuation
+Punctuation
+Punctuation
 NewLine
 NewLine
 KeywordDeclare

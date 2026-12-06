@@ -12,7 +12,12 @@ VariableName
 Punctuation
 String
 Punctuation
-String
+Whitespace
+Punctuation
+Whitespace
+Punctuation
+Punctuation
+Punctuation
 Punctuation
 NewLine
 Whitespace
@@ -27,7 +32,11 @@ VariableName
 Punctuation
 String
 Punctuation
-String
+Whitespace
+Punctuation
+Whitespace
+Punctuation
+Punctuation
 NewLine
-String
+Punctuation
 Punctuation

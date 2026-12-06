@@ -83,12 +83,12 @@ NewLine
 Whitespace
 Type
 Punctuation
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 TypePrimitive
 NewLine

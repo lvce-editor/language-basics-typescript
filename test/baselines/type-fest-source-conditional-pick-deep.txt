@@ -103,7 +103,7 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 TypePrimitive
 Punctuation
@@ -142,7 +142,7 @@ String
 Punctuation
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Punctuation
 String
@@ -403,7 +403,7 @@ Punctuation
 Whitespace
 KeywordOperator
 Whitespace
-VariableName
+TypePrimitive
 NewLine
 Whitespace
 Punctuation
@@ -424,7 +424,7 @@ Type
 Punctuation
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 TypePrimitive
 NewLine

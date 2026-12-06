@@ -16,9 +16,11 @@ Punctuation
 Punctuation
 Whitespace
 Punctuation
+Punctuation
 Whitespace
-TypePrimitive
+KeywordVoid
 Whitespace
+Numeric
 Punctuation
 NewLine
 Whitespace

@@ -40,7 +40,9 @@ Whitespace
 Punctuation
 NewLine
 Whitespace
-Text
+Punctuation
+String
+Punctuation
 NewLine
 Whitespace
 Punctuation

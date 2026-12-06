@@ -149,3 +149,19 @@ jobs:
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-readonly-tuple-array-alias
         shell: bash
+      - name: Test TypeScript keyword object keys
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-keyword-object-key-shift
+        shell: bash
+      - name: Test TypeScript generic construct signatures
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-generic-construct-signature
+        shell: bash
+      - name: Test TypeScript template literal type unions
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-template-literal-type-union
+        shell: bash
+      - name: Test TypeScript strings in returned objects
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-return-object-strings
+        shell: bash

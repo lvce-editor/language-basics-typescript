@@ -100,7 +100,7 @@ Punctuation
 Type
 Punctuation
 Whitespace
-Type
+Class
 Punctuation
 Type
 Punctuation

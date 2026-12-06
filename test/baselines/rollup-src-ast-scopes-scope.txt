@@ -159,7 +159,7 @@ Punctuation
 Punctuation
 NewLine
 Whitespace
-StorageModifier
+KeywordModifier
 Whitespace
 VariableName
 Whitespace

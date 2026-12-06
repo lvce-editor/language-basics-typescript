@@ -22,6 +22,6 @@ Punctuation
 Punctuation
 String
 Punctuation
-String
+Punctuation
 Punctuation
 Punctuation

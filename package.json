@@ -27,40 +27,14 @@
   },
   "test-tokenize": {
     "skip": [
-      "babel-parser-expression",
-      "babel-parser-parse-error-standard-errors",
-      "babel-parser-parser-expression",
       "babel-parser-plugins-flow-index",
-      "babel-parser-plugins-typescript-index",
-      "babel-parser-production-parameter",
-      "babel-parser-standard-errors",
       "babel-parser-tokenizer-state",
-      "rollup-docs-repl-stores-options",
-      "rollup-src-ast-nodes-arraypattern",
-      "rollup-src-ast-nodes-assignmentpattern",
-      "rollup-src-ast-nodes-identifier",
-      "rollup-src-ast-nodes-objectpattern",
-      "rollup-src-ast-nodes-property",
-      "rollup-src-ast-nodes-restelement",
-      "rollup-src-ast-nodes-shared-bitflags",
-      "rollup-src-ast-nodes-shared-pattern",
-      "rollup-src-ast-nodes-unaryexpression",
       "rollup-src-chunk",
-      "rollup-src-utils-chunkassignment",
-      "rollup-src-utils-timers",
-      "typescript-AsConstSatisfies",
       "typescript-Issue193",
-      "typescript-Issue486",
-      "typescript-Issue559",
-      "typescript-Issue566",
-      "typescript-bigint",
       "typescript-constType",
       "typescript-constTypeAssert",
       "typescript-constTypeParameter",
-      "typescript-importTypeOnly",
-      "typescript-importTypes",
-      "typescript-issue949",
-      "types-node-process"
+      "typescript-importTypes"
     ]
   }
 }

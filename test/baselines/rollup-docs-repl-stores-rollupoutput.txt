@@ -216,7 +216,7 @@ Punctuation
 Type
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 Punctuation
 Punctuation
@@ -594,7 +594,7 @@ Punctuation
 Type
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 Punctuation
 Punctuation

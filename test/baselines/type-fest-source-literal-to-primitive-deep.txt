@@ -87,7 +87,7 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 TypePrimitive
 NewLine

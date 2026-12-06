@@ -275,7 +275,7 @@ VariableName
 Whitespace
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 VariableName
 Punctuation
@@ -3121,7 +3121,7 @@ Type
 Punctuation
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 TypePrimitive
 Whitespace
@@ -3130,15 +3130,15 @@ Whitespace
 Type
 Punctuation
 Whitespace
-Type
+VariableName
 Whitespace
-KeywordModifier
+Keyword
 Whitespace
-Type
+LanguageConstant
 Whitespace
 Punctuation
 Whitespace
-Type
+VariableName
 Punctuation
 Whitespace
 VariableName
@@ -3760,7 +3760,7 @@ Type
 Punctuation
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Whitespace

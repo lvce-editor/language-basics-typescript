@@ -175,7 +175,7 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
@@ -187,7 +187,7 @@ Punctuation
 Whitespace
 Punctuation
 Whitespace
-LanguageConstant
+TypePrimitive
 NewLine
 Whitespace
 Punctuation
@@ -352,7 +352,7 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Whitespace

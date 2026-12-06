@@ -127,7 +127,9 @@ Whitespace
 KeywordOperator
 Whitespace
 VariableName
-Text
+Punctuation
+VariableName
+Punctuation
 NewLine
 Whitespace
 Keyword
@@ -138,7 +140,9 @@ Whitespace
 KeywordOperator
 Whitespace
 VariableName
-Text
+Punctuation
+VariableName
+Punctuation
 NewLine
 Whitespace
 Keyword
@@ -149,7 +153,9 @@ Whitespace
 KeywordOperator
 Whitespace
 VariableName
-Text
+Punctuation
+VariableName
+Punctuation
 NewLine
 Whitespace
 Keyword
@@ -160,7 +166,9 @@ Whitespace
 KeywordOperator
 Whitespace
 VariableName
-Text
+Punctuation
+VariableName
+Punctuation
 NewLine
 Whitespace
 Keyword
@@ -171,7 +179,9 @@ Whitespace
 KeywordOperator
 Whitespace
 VariableName
-Text
+Punctuation
+VariableName
+Punctuation
 NewLine
 Whitespace
 Keyword
@@ -182,7 +192,9 @@ Whitespace
 KeywordOperator
 Whitespace
 VariableName
-Text
+Punctuation
+VariableName
+Punctuation
 NewLine
 Whitespace
 VariableName
@@ -226,7 +238,7 @@ Punctuation
 Punctuation
 Punctuation
 Whitespace
-Type
+KeywordThis
 Punctuation
 NewLine
 Whitespace

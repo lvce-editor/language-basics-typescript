@@ -21,7 +21,7 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 TypePrimitive
 Punctuation

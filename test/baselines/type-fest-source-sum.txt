@@ -160,7 +160,7 @@ Punctuation
 Whitespace
 TypePrimitive
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Whitespace

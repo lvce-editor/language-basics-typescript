@@ -21,11 +21,11 @@ Whitespace
 Punctuation
 NewLine
 Whitespace
-Keyword
+VariableName
 Punctuation
 Whitespace
-Type
-Text
+Class
+Punctuation
 NewLine
 Whitespace
 KeywordControl

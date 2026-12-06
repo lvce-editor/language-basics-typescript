@@ -124,7 +124,7 @@ Type
 Punctuation
 Type
 Punctuation
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
@@ -136,7 +136,7 @@ Punctuation
 Punctuation
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 Punctuation
 NewLine
@@ -232,11 +232,13 @@ Whitespace
 Type
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 TypePrimitive
 Whitespace
-Text
+Punctuation
+Whitespace
+Type
 NewLine
 Whitespace
 Comment

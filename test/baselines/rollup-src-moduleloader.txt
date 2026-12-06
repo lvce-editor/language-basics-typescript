@@ -554,10 +554,10 @@ Whitespace
 TypePrimitive
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 Punctuation
 Punctuation
@@ -4780,7 +4780,8 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Text
+Punctuation
+Punctuation
 NewLine
 Whitespace
 Punctuation
@@ -4914,7 +4915,13 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Text
+Punctuation
+Punctuation
+Whitespace
+Punctuation
+String
+Punctuation
+Punctuation
 NewLine
 Whitespace
 VariableName

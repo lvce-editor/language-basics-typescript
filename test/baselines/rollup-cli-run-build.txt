@@ -469,6 +469,9 @@ Punctuation
 Punctuation
 String
 Punctuation
+Punctuation
+Punctuation
+Punctuation
 String
 Punctuation
 Punctuation
@@ -634,7 +637,9 @@ VariableName
 Punctuation
 String
 Punctuation
-String
+Punctuation
+Punctuation
+Punctuation
 String
 Punctuation
 Punctuation
@@ -757,6 +762,9 @@ Function
 Punctuation
 Punctuation
 String
+Punctuation
+Punctuation
+Punctuation
 Punctuation
 String
 Punctuation

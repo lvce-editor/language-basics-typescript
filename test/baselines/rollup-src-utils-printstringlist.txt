@@ -118,6 +118,8 @@ Punctuation
 Punctuation
 String
 Punctuation
+Punctuation
+Punctuation
 String
 Punctuation
 VariableName

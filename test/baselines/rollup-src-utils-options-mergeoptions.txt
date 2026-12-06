@@ -1169,7 +1169,7 @@ Punctuation
 Whitespace
 Type
 Punctuation
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
@@ -1695,7 +1695,7 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
@@ -2004,7 +2004,7 @@ Punctuation
 Whitespace
 Punctuation
 Whitespace
-LanguageConstant
+TypePrimitive
 NewLine
 Punctuation
 Punctuation
@@ -2253,7 +2253,7 @@ Punctuation
 Whitespace
 Type
 Punctuation
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation

@@ -1503,7 +1503,13 @@ Whitespace
 Punctuation
 String
 Punctuation
+Whitespace
+Punctuation
+Whitespace
+Punctuation
 String
+Punctuation
+Punctuation
 Punctuation
 NewLine
 Whitespace

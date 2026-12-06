@@ -1727,10 +1727,10 @@ Whitespace
 Punctuation
 NewLine
 Whitespace
-Keyword
+VariableName
 Punctuation
 Whitespace
-Type
+VariableName
 Punctuation
 NewLine
 Whitespace
@@ -1939,7 +1939,7 @@ Punctuation
 TypePrimitive
 Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Punctuation
 Punctuation
 NewLine
@@ -2493,7 +2493,7 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
