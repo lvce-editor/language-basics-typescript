@@ -102,7 +102,7 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 NewLine

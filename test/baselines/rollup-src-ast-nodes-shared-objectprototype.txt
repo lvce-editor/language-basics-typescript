@@ -389,10 +389,14 @@ Whitespace
 Punctuation
 Punctuation
 Whitespace
-Keyword
+VariableName
 Whitespace
 Punctuation
-Text
+Punctuation
+Punctuation
+Whitespace
+VariableName
+Punctuation
 NewLine
 Whitespace
 Punctuation

@@ -12,8 +12,13 @@ VariableName
 Whitespace
 Punctuation
 Whitespace
-Keyword
+VariableName
 Punctuation
 Whitespace
-Text
+Punctuation
+String
+Punctuation
+Whitespace
+Punctuation
+Punctuation
 NewLine

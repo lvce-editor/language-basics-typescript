@@ -2336,8 +2336,11 @@ Punctuation
 TypePrimitive
 Punctuation
 Whitespace
-Class
-Text
+TypePrimitive
+Punctuation
+Punctuation
+Whitespace
+Punctuation
 NewLine
 Whitespace
 Keyword
@@ -3025,7 +3028,7 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
@@ -3084,7 +3087,7 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation

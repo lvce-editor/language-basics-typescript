@@ -473,7 +473,7 @@ Punctuation
 Punctuation
 Punctuation
 Whitespace
-Type
+KeywordThis
 Punctuation
 NewLine
 Whitespace
@@ -491,7 +491,7 @@ Punctuation
 Punctuation
 Punctuation
 Whitespace
-Type
+KeywordThis
 Punctuation
 NewLine
 Whitespace

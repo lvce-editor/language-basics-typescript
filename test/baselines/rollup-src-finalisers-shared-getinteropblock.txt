@@ -870,7 +870,12 @@ Punctuation
 VariableName
 Punctuation
 Punctuation
-String
+Whitespace
+Punctuation
+Whitespace
+Punctuation
+Punctuation
+Punctuation
 Punctuation
 Punctuation
 NewLine

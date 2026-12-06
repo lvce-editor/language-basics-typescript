@@ -838,10 +838,10 @@ Whitespace
 Type
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Punctuation
 Whitespace
 Punctuation

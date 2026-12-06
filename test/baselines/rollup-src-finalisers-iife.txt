@@ -952,6 +952,8 @@ Punctuation
 VariableName
 Punctuation
 Punctuation
+Punctuation
+Punctuation
 String
 Punctuation
 Punctuation

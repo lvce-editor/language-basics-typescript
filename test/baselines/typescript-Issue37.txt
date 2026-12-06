@@ -209,7 +209,10 @@ KeywordOperator
 Whitespace
 VariableName
 Whitespace
-Text
+Punctuation
+Whitespace
+VariableName
+Punctuation
 NewLine
 NewLine
 Keyword

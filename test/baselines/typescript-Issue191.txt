@@ -108,8 +108,10 @@ Punctuation
 Type
 Punctuation
 Whitespace
-Class
-Text
+Type
+Punctuation
+Whitespace
+Punctuation
 NewLine
 Whitespace
 Keyword

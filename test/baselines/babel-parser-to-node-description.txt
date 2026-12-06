@@ -166,7 +166,7 @@ Whitespace
 Punctuation
 NewLine
 Whitespace
-LanguageConstant
+VariableName
 Punctuation
 Whitespace
 Punctuation
@@ -175,7 +175,7 @@ Punctuation
 Punctuation
 NewLine
 Whitespace
-LanguageConstant
+VariableName
 Punctuation
 Whitespace
 Punctuation
@@ -215,7 +215,7 @@ Type
 Whitespace
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
@@ -312,10 +312,15 @@ Punctuation
 Punctuation
 NewLine
 Whitespace
-Keyword
+VariableName
 Whitespace
 Punctuation
-Text
+Punctuation
+Punctuation
+Whitespace
+Punctuation
+String
+Punctuation
 NewLine
 Whitespace
 Punctuation
@@ -347,8 +352,9 @@ Punctuation
 Whitespace
 VariableName
 Punctuation
-Keyword
-Text
+VariableName
+Punctuation
+Punctuation
 NewLine
 NewLine
 KeywordImport

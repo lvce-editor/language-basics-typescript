@@ -90,7 +90,14 @@ String
 Punctuation
 Punctuation
 Whitespace
-Text
+Punctuation
+String
+Punctuation
+VariableName
+Punctuation
+Punctuation
+Punctuation
+Punctuation
 NewLine
 Whitespace
 VariableName

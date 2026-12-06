@@ -60,7 +60,7 @@ Punctuation
 Whitespace
 Numeric
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Numeric
 Whitespace
@@ -68,6 +68,12 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Text
+Punctuation
+Whitespace
+TypePrimitive
+Whitespace
+Punctuation
+Whitespace
+TypePrimitive
 Punctuation
 NewLine

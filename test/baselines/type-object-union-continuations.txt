@@ -398,7 +398,7 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Punctuation
 Whitespace

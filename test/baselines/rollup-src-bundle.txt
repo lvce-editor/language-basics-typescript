@@ -1173,10 +1173,10 @@ Whitespace
 TypePrimitive
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 Whitespace
-VariableName
+Type
 Punctuation
 Punctuation
 Punctuation

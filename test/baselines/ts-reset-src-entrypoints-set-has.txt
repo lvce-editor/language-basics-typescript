@@ -22,11 +22,11 @@ Whitespace
 Punctuation
 Whitespace
 Punctuation
-VariableName
+Type
 Punctuation
 VariableName
 Punctuation
-VariableName
+Type
 Punctuation
 Whitespace
 Punctuation
@@ -63,11 +63,11 @@ Whitespace
 Punctuation
 Whitespace
 Punctuation
-VariableName
+Type
 Punctuation
 VariableName
 Punctuation
-VariableName
+Type
 Punctuation
 Whitespace
 Punctuation

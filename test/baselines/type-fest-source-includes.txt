@@ -64,9 +64,9 @@ NewLine
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
-Type
+KeywordModifier
 Whitespace
 Punctuation
 Type
@@ -76,7 +76,7 @@ Punctuation
 Punctuation
 Whitespace
 Punctuation
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation

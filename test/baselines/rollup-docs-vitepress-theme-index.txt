@@ -70,11 +70,11 @@ KeywordOperator
 Whitespace
 VariableName
 Whitespace
-Text
-NewLine
+Punctuation
 Whitespace
 Punctuation
-Punctuation
+NewLine
+Whitespace
 Punctuation
 VariableName
 Punctuation

@@ -50,8 +50,8 @@ Type
 Whitespace
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
-Type
+KeywordOperator
 Whitespace
-Type
+VariableName

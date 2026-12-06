@@ -151,7 +151,7 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 NewLine
@@ -279,7 +279,7 @@ NewLine
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Punctuation
 Punctuation

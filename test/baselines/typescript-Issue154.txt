@@ -24,6 +24,7 @@ Punctuation
 String
 Punctuation
 Punctuation
+Punctuation
 NewLine
 Whitespace
 Punctuation

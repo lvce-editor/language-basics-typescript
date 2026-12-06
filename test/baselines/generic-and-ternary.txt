@@ -12,9 +12,15 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Whitespace
-Text
+Punctuation
+Whitespace
+Type
+Whitespace
+Punctuation
+Whitespace
+Type
 NewLine

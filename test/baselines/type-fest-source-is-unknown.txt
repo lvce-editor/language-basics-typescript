@@ -105,7 +105,11 @@ NewLine
 Whitespace
 VariableName
 Whitespace
-Text
+KeywordOperator
+Whitespace
+Type
+Whitespace
+Comment
 NewLine
 Whitespace
 Punctuation

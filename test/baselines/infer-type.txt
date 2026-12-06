@@ -9,9 +9,15 @@ VariableName
 Whitespace
 KeywordOperator
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Whitespace
-Text
+Punctuation
+Whitespace
+Type
+Whitespace
+Punctuation
+Whitespace
+TypePrimitive
 NewLine

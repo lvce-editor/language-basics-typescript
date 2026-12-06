@@ -327,7 +327,10 @@ KeywordOperator
 Whitespace
 VariableName
 Whitespace
-Text
+Punctuation
+Whitespace
+VariableName
+Punctuation
 NewLine
 NewLine
 Whitespace
@@ -2117,6 +2120,12 @@ Punctuation
 Whitespace
 Punctuation
 String
+Punctuation
+Whitespace
+Punctuation
+Whitespace
+Punctuation
+Punctuation
 Punctuation
 String
 Punctuation

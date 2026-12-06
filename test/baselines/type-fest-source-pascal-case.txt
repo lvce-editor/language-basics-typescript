@@ -111,7 +111,7 @@ Whitespace
 Type
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 TypePrimitive
 NewLine

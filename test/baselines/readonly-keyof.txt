@@ -6,6 +6,14 @@ Whitespace
 KeywordModifier
 Whitespace
 Punctuation
-VariableName
+KeywordOperator
 Whitespace
-Text
+Type
+Punctuation
+Punctuation
+Punctuation
+Whitespace
+Punctuation
+Whitespace
+Punctuation
+Punctuation

@@ -1036,13 +1036,19 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Whitespace
 Punctuation
 Whitespace
-Text
+Punctuation
+Whitespace
+Type
+Whitespace
+Punctuation
+Whitespace
+Type
 Punctuation
 NewLine
 Whitespace
@@ -5344,7 +5350,7 @@ Punctuation
 Punctuation
 Punctuation
 Whitespace
-Type
+KeywordThis
 Punctuation
 NewLine
 Whitespace
@@ -6756,7 +6762,7 @@ Type
 Punctuation
 Punctuation
 Whitespace
-Type
+KeywordThis
 Punctuation
 NewLine
 Whitespace
@@ -7164,7 +7170,7 @@ Punctuation
 TypePrimitive
 Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Punctuation
 Punctuation
 Punctuation
@@ -7559,7 +7565,7 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation

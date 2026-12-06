@@ -97,7 +97,7 @@ KeywordOperator
 Whitespace
 Class
 Punctuation
-Type
+KeywordOperator
 Whitespace
 Type
 Punctuation
@@ -203,7 +203,7 @@ Whitespace
 VariableName
 Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Whitespace
 Punctuation
 Punctuation
@@ -253,12 +253,16 @@ Punctuation
 Whitespace
 Punctuation
 Whitespace
-Keyword
+VariableName
 Punctuation
 Whitespace
-Type
+VariableName
 Whitespace
-Text
+Punctuation
+Punctuation
+Whitespace
+Punctuation
+Punctuation
 NewLine
 Whitespace
 Punctuation

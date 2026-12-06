@@ -80,9 +80,9 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 NewLine
@@ -155,7 +155,12 @@ Whitespace
 KeywordModifier
 Whitespace
 Punctuation
-Text
+Punctuation
+TypePrimitive
+Punctuation
+Punctuation
+Punctuation
+Punctuation
 NewLine
 NewLine
 Keyword
@@ -341,7 +346,7 @@ Punctuation
 Whitespace
 Type
 Whitespace
-Type
+KeywordOperator
 Whitespace
 Type
 NewLine
