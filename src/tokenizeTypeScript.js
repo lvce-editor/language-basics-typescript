@@ -1345,6 +1345,12 @@ export const tokenizeLine = (line, lineState) => {
             typeArgumentDepth > 0 ||
             stack.at(-1) === State.AfterArrowFunctionReturnType ||
             stack.at(-1) === State.AfterParenthesizedType ||
+            // A primitive parameter type in an ambient function declaration keeps
+            // the parameter list frame for the next parameter and `=>`.
+            (isAmbientFunctionTypeDeclaration &&
+              parenthesisDepth > 0 &&
+              stack.at(-1) === State.AfterTypeExpression &&
+              stack.at(-2) !== State.AfterTypeExpression) ||
             (isGenericArrowFunctionParameters &&
               stack.at(-1) === State.InsideMethodParameters)
               ? State.AfterType
@@ -2063,6 +2069,13 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_SQUARE_CLOSE))) {
           token = TokenType.Punctuation
           state = State.AfterType
+          if (
+            isAmbientFunctionTypeDeclaration &&
+            stack.at(-1) === State.AfterType
+          ) {
+            // Close the array suffix pushed by `[`.
+            stack.pop()
+          }
           if (tupleTypeDepth > 0) {
             tupleTypeDepth--
           }
