@@ -441,6 +441,8 @@ const RE_PARENTHESIZED_UNION_ARRAY =
 const RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS =
   /^\((?=[^)]*\|)[^)]*\)\s*\[/
 const RE_READONLY_PARENTHESIZED_ARRAY_START = /:\s*readonly\s*$/
+// A readonly grouped array after a comma, such as Record<string, readonly (keyof T)[]>.
+const RE_COMMA_BEFORE_READONLY_PARENTHESIZED_ARRAY = /^,\s*readonly\s*\(/
 const RE_FUNCTION_PARAMETER_END = /^\)\s*=>/
 const RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER = /^\{[^}]+\}\s*:\s*(?:[\w$]|\{)/
 const RE_FUNCTION_TYPE_ALIAS =
@@ -2011,6 +2013,7 @@ export const tokenizeLine = (line, lineState) => {
             parenthesizedTypeDepth > 0 ||
             typeArgumentDepth > 0 ||
             tupleTypeDepth > 0 ||
+            RE_COMMA_BEFORE_READONLY_PARENTHESIZED_ARRAY.test(part) ||
             (squareBracketDepth > 0 &&
               stack.at(-1) === State.AfterParenthesizedType)
           ) {
