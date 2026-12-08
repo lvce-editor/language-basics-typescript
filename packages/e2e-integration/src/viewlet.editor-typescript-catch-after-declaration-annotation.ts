@@ -34,6 +34,6 @@ export const test = async ({
     Locator('.Token.KeywordControl', { hasText: 'catch' })
   ).toHaveText('catch')
   await expect(
-    Locator('.Token.VariableName', { hasText: 'measurementSucceeded' })
-  ).toHaveText('measurementSucceeded')
+    Locator('.Token.VariableName', { hasText: 'fallbackTextWidth' })
+  ).toHaveText('fallbackTextWidth')
 }
