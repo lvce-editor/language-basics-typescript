@@ -2268,6 +2268,11 @@ export const tokenizeLine = (line, lineState) => {
             case 'let':
             case 'const':
             case 'var':
+              // A new declaration ends the previous line's type annotation. Its
+              // array suffix markers must not leak into the following statements.
+              while (stack.at(-1) === State.AfterType) {
+                stack.pop()
+              }
               token = TokenType.Keyword
               state = State.AfterKeywordVariableDeclaration
               break
