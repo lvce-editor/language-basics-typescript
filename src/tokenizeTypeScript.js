@@ -3062,6 +3062,11 @@ export const tokenizeLine = (line, lineState) => {
             isArrowFunctionParameterObjectType = false
           }
           state = State.BeforeType
+        } else if ((next = part.match(RE_QUESTION_MARK_COLON))) {
+          // Optional destructured parameter, such as `({ timeout }?: Options) => void`.
+          token = TokenType.Punctuation
+          state = State.BeforeType
+          stack.push(State.InsideMethodParameters)
         } else if ((next = part.match(RE_COMMA))) {
           token = TokenType.Punctuation
           isArrowFunctionParameterObjectType = false
