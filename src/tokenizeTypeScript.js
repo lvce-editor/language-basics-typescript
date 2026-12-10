@@ -539,7 +539,9 @@ const highlightNamedArrowFunctionTypes = (line, tokens) => {
 
 const IDENTIFIER_PATTERN = '[\\#\\$a-zA-Z\\_][\\$a-zA-Z\\_\\d]*'
 const SIMPLE_GENERIC_ARGUMENT_PATTERN = `(?:readonly\\s+)?${IDENTIFIER_PATTERN}(?:\\[\\])*`
-const GENERIC_ARGUMENTS_PATTERN = `<\\s*${SIMPLE_GENERIC_ARGUMENT_PATTERN}(?:\\s*,\\s*${SIMPLE_GENERIC_ARGUMENT_PATTERN})*\\s*>`
+// A type argument may be a union or intersection, such as `Promise<T | undefined>`.
+const GENERIC_ARGUMENT_PATTERN = `${SIMPLE_GENERIC_ARGUMENT_PATTERN}(?:\\s*[|&]\\s*${SIMPLE_GENERIC_ARGUMENT_PATTERN})*`
+const GENERIC_ARGUMENTS_PATTERN = `<\\s*${GENERIC_ARGUMENT_PATTERN}(?:\\s*,\\s*${GENERIC_ARGUMENT_PATTERN})*\\s*>`
 const SIMPLE_TYPE_MEMBER_PATTERN = `(?:readonly\\s+)?${IDENTIFIER_PATTERN}(?:${GENERIC_ARGUMENTS_PATTERN})?(?:\\[\\])*`
 const SIMPLE_TYPE_PATTERN = `${SIMPLE_TYPE_MEMBER_PATTERN}(?:\\s*[|&]\\s*${SIMPLE_TYPE_MEMBER_PATTERN})*`
 const SIMPLE_PARAMETER_PATTERN = `(?:\\.\\.\\.)?${IDENTIFIER_PATTERN}(?:\\??\\s*:\\s*${SIMPLE_TYPE_PATTERN})?`

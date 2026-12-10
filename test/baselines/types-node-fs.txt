@@ -20068,7 +20068,7 @@ Punctuation
 Whitespace
 VariableName
 Punctuation
-VariableName
+TypePrimitive
 Whitespace
 Punctuation
 Whitespace
