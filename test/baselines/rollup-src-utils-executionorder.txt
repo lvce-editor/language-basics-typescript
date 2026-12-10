@@ -712,7 +712,7 @@ VariableName
 Whitespace
 Punctuation
 Whitespace
-LanguageConstant
+TypePrimitive
 Punctuation
 NewLine
 Punctuation
