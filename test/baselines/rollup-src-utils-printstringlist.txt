@@ -24,10 +24,10 @@ Whitespace
 KeywordModifier
 Whitespace
 Punctuation
-VariableName
+TypePrimitive
 Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Punctuation
 NewLine
 Punctuation

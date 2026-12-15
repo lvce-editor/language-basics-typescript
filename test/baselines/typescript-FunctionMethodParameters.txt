@@ -79,10 +79,10 @@ Whitespace
 VariableName
 Punctuation
 Punctuation
-VariableName
+TypePrimitive
 Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Punctuation
 Punctuation
 Whitespace
@@ -107,10 +107,10 @@ VariableName
 Punctuation
 Whitespace
 Punctuation
-VariableName
+TypePrimitive
 Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Punctuation
 Punctuation
 NewLine
