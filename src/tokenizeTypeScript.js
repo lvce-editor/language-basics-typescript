@@ -406,7 +406,8 @@ const RE_KEYWORD_READONLY = /^readonly\b/
 const RE_KEYWORD_TYPE_PARAMETER_MODIFIER = /^(?:const|in|out|readonly)\b/
 const RE_KEYWORD_ASYNC = /^async\b/
 const RE_KEYWORD_AS = /^as\b/
-const RE_TYPE_ASSERTION = /^as\s+(?:(?:const|readonly)\b|Record\s*<|\{)/
+const RE_TYPE_ASSERTION =
+  /^as\s+(?:(?:const|readonly)\b|(?:Record|Readonly)\s*<|\{)/
 const RE_PRIMITIVE_TYPE_ASSERTION = new RegExp(
   `^as\\s+${TYPE_PRIMITIVE_PATTERN}\\b`
 )
@@ -538,11 +539,16 @@ const highlightNamedArrowFunctionTypes = (line, tokens) => {
 }
 
 const IDENTIFIER_PATTERN = '[\\#\\$a-zA-Z\\_][\\$a-zA-Z\\_\\d]*'
-const SIMPLE_GENERIC_ARGUMENT_PATTERN = `(?:readonly\\s+)?${IDENTIFIER_PATTERN}(?:\\[\\])*`
+// A string literal type argument, such as `'extension'` in `FeatureState<'extension'>`.
+const STRING_LITERAL_TYPE_PATTERN = `'[^'\\n]*'|"[^"\\n]*"`
+// A type argument may itself be generic, such as `FeatureState<'extension'>` in `Promise<FeatureState<'extension'>>`.
+const SIMPLE_GENERIC_ARGUMENT_PATTERN = `(?:${STRING_LITERAL_TYPE_PATTERN}|(?:readonly\\s+)?${IDENTIFIER_PATTERN}(?:<[^<>]*>)?(?:\\[\\])*)`
 // A type argument may be a union or intersection, such as `Promise<T | undefined>`.
 const GENERIC_ARGUMENT_PATTERN = `${SIMPLE_GENERIC_ARGUMENT_PATTERN}(?:\\s*[|&]\\s*${SIMPLE_GENERIC_ARGUMENT_PATTERN})*`
 const GENERIC_ARGUMENTS_PATTERN = `<\\s*${GENERIC_ARGUMENT_PATTERN}(?:\\s*,\\s*${GENERIC_ARGUMENT_PATTERN})*\\s*>`
-const SIMPLE_TYPE_MEMBER_PATTERN = `(?:readonly\\s+)?${IDENTIFIER_PATTERN}(?:${GENERIC_ARGUMENTS_PATTERN})?(?:\\[\\])*`
+// A tuple type, such as `[string, unknown]` in `([key, value]: [string, unknown]) => void`.
+const TUPLE_TYPE_PATTERN = `\\[\\s*(?:\\.\\.\\.)?${GENERIC_ARGUMENT_PATTERN}(?:\\s*,\\s*(?:\\.\\.\\.)?${GENERIC_ARGUMENT_PATTERN})*\\s*\\]`
+const SIMPLE_TYPE_MEMBER_PATTERN = `(?:readonly\\s+)?(?:${TUPLE_TYPE_PATTERN}|${IDENTIFIER_PATTERN}(?:${GENERIC_ARGUMENTS_PATTERN})?)(?:\\[\\])*`
 const SIMPLE_TYPE_PATTERN = `${SIMPLE_TYPE_MEMBER_PATTERN}(?:\\s*[|&]\\s*${SIMPLE_TYPE_MEMBER_PATTERN})*`
 const SIMPLE_PARAMETER_PATTERN = `(?:\\.\\.\\.)?${IDENTIFIER_PATTERN}(?:\\??\\s*:\\s*${SIMPLE_TYPE_PATTERN})?`
 const RE_SIMPLE_ARROW_FUNCTION = new RegExp(
@@ -563,6 +569,11 @@ const RE_FUNCTION_PARAMETER_TYPE = new RegExp(
   'g'
 )
 const RE_TYPE_NAME = new RegExp(IDENTIFIER_PATTERN, 'g')
+// String literal types are matched so that their contents are skipped, not typed.
+const RE_TYPE_NAME_OR_STRING_LITERAL = new RegExp(
+  `${STRING_LITERAL_TYPE_PATTERN}|${IDENTIFIER_PATTERN}`,
+  'g'
+)
 const TYPE_IDENTIFIER_PATTERN = '[A-Z_\\$][\\w\\$]*'
 const RE_GENERIC_TYPE_ARGUMENTS = new RegExp(
   `${TYPE_IDENTIFIER_PATTERN}<\\s*(${TYPE_PRIMITIVE_PATTERN})\\s*,\\s*(${SIMPLE_TYPE_PATTERN}(?:\\s*,\\s*${SIMPLE_TYPE_PATTERN})*)\\s*>`,
@@ -581,8 +592,8 @@ const getTypeToken = (typeName) => {
 }
 
 const addTypeOffsets = (offsets, type, typeOffset) => {
-  for (const typeMatch of type.matchAll(RE_TYPE_NAME)) {
-    if (typeMatch[0] === 'readonly') {
+  for (const typeMatch of type.matchAll(RE_TYPE_NAME_OR_STRING_LITERAL)) {
+    if (typeMatch[0] === 'readonly' || /^['"]/.test(typeMatch[0])) {
       continue
     }
     offsets.set(typeOffset + typeMatch.index, getTypeToken(typeMatch[0]))
