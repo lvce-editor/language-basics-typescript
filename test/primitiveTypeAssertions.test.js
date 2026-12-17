@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 const tokenize = (source) => {
   let state = structuredClone(initialLineState)
@@ -24,32 +20,21 @@ const tokenize = (source) => {
 }
 
 test('highlights chained primitive assertions in a call argument', () => {
-  assert.deepEqual(
-    tokenize(
-      "await expect(item).toHaveCSS('mask-size', maskSizeRegex as unknown as string)"
-    ).slice(-7),
-    [
-      ['Punctuation', ','],
-      ['VariableName', 'maskSizeRegex'],
-      ['KeywordControl', 'as'],
-      ['TypePrimitive', 'unknown'],
-      ['KeywordControl', 'as'],
-      ['TypePrimitive', 'string'],
-      ['Punctuation', ')'],
-    ]
-  )
+  assert.deepEqual(tokenize("await expect(item).toHaveCSS('mask-size', maskSizeRegex as unknown as string)").slice(-7), [
+    ['Punctuation', ','],
+    ['VariableName', 'maskSizeRegex'],
+    ['KeywordControl', 'as'],
+    ['TypePrimitive', 'unknown'],
+    ['KeywordControl', 'as'],
+    ['TypePrimitive', 'string'],
+    ['Punctuation', ')'],
+  ])
 })
 
 test('highlights primitive assertion operands and preserves following expressions', () => {
   for (const primitive of ['unknown', 'string', 'number', 'boolean', 'any']) {
-    const tokens = tokenize(
-      `const result = value as ${primitive}; consume(value)`
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'TypePrimitive' && text === primitive
-      )
-    )
+    const tokens = tokenize(`const result = value as ${primitive}; consume(value)`)
+    assert.ok(tokens.some(([type, text]) => type === 'TypePrimitive' && text === primitive))
     assert.deepEqual(tokens.slice(-4), [
       ['Function', 'consume'],
       ['Punctuation', '('],
@@ -85,12 +70,8 @@ test('returns to expression highlighting after primitive assertions', () => {
   return "ready"
 }
 const next = 42`)
-  assert.ok(
-    tokens.some(([type, text]) => type === 'KeywordReturn' && text === 'return')
-  )
-  assert.ok(
-    tokens.some(([type, text]) => type === 'String' && text === 'ready')
-  )
+  assert.ok(tokens.some(([type, text]) => type === 'KeywordReturn' && text === 'return'))
+  assert.ok(tokens.some(([type, text]) => type === 'String' && text === 'ready'))
   assert.deepEqual(tokens.slice(-4), [
     ['Keyword', 'const'],
     ['VariableName', 'next'],

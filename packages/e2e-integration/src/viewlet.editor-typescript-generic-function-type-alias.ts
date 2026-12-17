@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-generic-function-type-alias'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/invoke.ts`
   const source = `type Invoke = <T>(method: string, ...args: readonly unknown[]) => Promise<T>
@@ -26,22 +19,12 @@ const nextValue = 123
 
   await expect(Locator('.Token.Text')).toHaveCount(0)
   await expect(Locator('.Token.Type', { hasText: 'Invoke' })).toHaveCount(2)
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'string' })
-  ).toHaveCount(2)
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'unknown' })
-  ).toHaveText('unknown')
-  await expect(
-    Locator('.Token.KeywordModifier', { hasText: 'readonly' })
-  ).toHaveCount(2)
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'string' })).toHaveCount(2)
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'unknown' })).toHaveText('unknown')
+  await expect(Locator('.Token.KeywordModifier', { hasText: 'readonly' })).toHaveCount(2)
   await expect(Locator('.Token.Class', { hasText: 'Promise' })).toHaveCount(2)
   await expect(Locator('.Token.Comment')).toHaveCount(2)
-  await expect(Locator('.Token.Function', { hasText: 'invoke' })).toHaveText(
-    'invoke'
-  )
-  await expect(
-    Locator('.Token.VariableName', { hasText: 'targets' })
-  ).toHaveText('targets')
+  await expect(Locator('.Token.Function', { hasText: 'invoke' })).toHaveText('invoke')
+  await expect(Locator('.Token.VariableName', { hasText: 'targets' })).toHaveText('targets')
   await expect(Locator('.Token.Numeric', { hasText: '123' })).toHaveText('123')
 }

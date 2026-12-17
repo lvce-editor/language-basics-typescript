@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 const getLines = (source) => {
   let state = structuredClone(initialLineState)
@@ -14,18 +10,14 @@ const getLines = (source) => {
     let offset = 0
     for (let i = 0; i < state.tokens.length; i += 2) {
       const length = state.tokens[i + 1]
-      tokens.push([
-        TokenMap[state.tokens[i]],
-        line.slice(offset, offset + length),
-      ])
+      tokens.push([TokenMap[state.tokens[i]], line.slice(offset, offset + length)])
       offset += length
     }
     return tokens
   })
 }
 
-const withoutWhitespace = (tokens) =>
-  tokens.filter(([kind]) => kind !== 'Whitespace')
+const withoutWhitespace = (tokens) => tokens.filter(([kind]) => kind !== 'Whitespace')
 
 test('highlights a function type nested in Readonly<Record<...>> in a multiline arrow signature', () => {
   const lines = getLines(`export const withApplicationRouting = (
@@ -59,11 +51,7 @@ const next = 1`)
     ['TypePrimitive', 'string'],
     ['Punctuation', ','],
   ])
-  assert.ok(
-    lines[1].some(
-      ([kind, text]) => kind === 'TypePrimitive' && text === 'unknown'
-    )
-  )
+  assert.ok(lines[1].some(([kind, text]) => kind === 'TypePrimitive' && text === 'unknown'))
 
   // Return type after the parameter list: `): Readonly<Record<...>> => ({`
   assert.deepEqual(withoutWhitespace(lines[2]).slice(0, 4), [
@@ -74,20 +62,12 @@ const next = 1`)
   ])
 
   // The object body after the multiline signature is tokenized normally.
-  assert.ok(
-    lines[7].some(
-      ([kind, text]) => kind === 'KeywordReturn' && text === 'return'
-    )
-  )
-  assert.deepEqual(withoutWhitespace(lines[11]).slice(0, 1), [
-    ['Keyword', 'const'],
-  ])
+  assert.ok(lines[7].some(([kind, text]) => kind === 'KeywordReturn' && text === 'return'))
+  assert.deepEqual(withoutWhitespace(lines[11]).slice(0, 1), [['Keyword', 'const']])
 })
 
 test('highlights parameter names of a two parameter function type inside Record<...>', () => {
-  const [tokens] = getLines(
-    'const x: Record<Operator, (left: LiteralValue, right: LiteralValue) => LiteralValueOrUnknown> = {}'
-  )
+  const [tokens] = getLines('const x: Record<Operator, (left: LiteralValue, right: LiteralValue) => LiteralValueOrUnknown> = {}')
   assert.deepEqual(
     tokens.filter(([kind]) => kind === 'Text'),
     []
@@ -96,9 +76,5 @@ test('highlights parameter names of a two parameter function type inside Record<
     tokens.find(([, text]) => text === 'right'),
     ['VariableName', 'right']
   )
-  assert.ok(
-    tokens.some(
-      ([kind, text]) => kind === 'Type' && text === 'LiteralValueOrUnknown'
-    )
-  )
+  assert.ok(tokens.some(([kind, text]) => kind === 'Type' && text === 'LiteralValueOrUnknown'))
 })

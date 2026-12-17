@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-catch-after-array-type'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/refresh.ts`
   await FileSystem.writeFile(
@@ -27,10 +20,6 @@ export const test = async ({
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(
-    Locator('.Token.KeywordControl', { hasText: 'catch' })
-  ).toHaveText('catch')
-  await expect(Locator('.Token.VariableName', { hasText: 'error' })).toHaveText(
-    'error'
-  )
+  await expect(Locator('.Token.KeywordControl', { hasText: 'catch' })).toHaveText('catch')
+  await expect(Locator('.Token.VariableName', { hasText: 'error' })).toHaveText('error')
 }

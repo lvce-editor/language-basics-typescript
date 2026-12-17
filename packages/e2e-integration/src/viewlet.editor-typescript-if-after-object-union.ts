@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-if-after-object-union'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/search.ts`
   await FileSystem.writeFile(
@@ -30,7 +23,5 @@ export const test = async ({
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(Locator('.Token.KeywordControl', { hasText: 'if' })).toHaveCount(
-    2
-  )
+  await expect(Locator('.Token.KeywordControl', { hasText: 'if' })).toHaveCount(2)
 }

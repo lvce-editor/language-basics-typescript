@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 const getTokens = (source) => {
   let state = structuredClone(initialLineState)
@@ -14,10 +10,7 @@ const getTokens = (source) => {
     let offset = 0
     for (let i = 0; i < state.tokens.length; i += 2) {
       const length = state.tokens[i + 1]
-      tokens.push([
-        TokenMap[state.tokens[i]],
-        line.slice(offset, offset + length),
-      ])
+      tokens.push([TokenMap[state.tokens[i]], line.slice(offset, offset + length)])
       offset += length
     }
   }
@@ -45,21 +38,10 @@ for (const expression of [
       []
     )
     if (expression.includes('undefined')) {
-      assert.ok(
-        tokens.some(
-          ([type, value]) =>
-            type === 'LanguageConstant' && value === 'undefined'
-        )
-      )
+      assert.ok(tokens.some(([type, value]) => type === 'LanguageConstant' && value === 'undefined'))
     }
-    assert.ok(
-      tokens.some(
-        ([type, value]) => type === 'LanguageConstant' && value === 'false'
-      )
-    )
-    assert.ok(
-      tokens.some(([type, value]) => type === 'Function' && value === 'set')
-    )
+    assert.ok(tokens.some(([type, value]) => type === 'LanguageConstant' && value === 'false'))
+    assert.ok(tokens.some(([type, value]) => type === 'Function' && value === 'set'))
   })
 }
 

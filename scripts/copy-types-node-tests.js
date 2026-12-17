@@ -13,15 +13,7 @@ const root = path.join(__dirname, '..')
 const URL = 'https://registry.npmjs.org/@types/node/-/node-20.4.1.tgz'
 
 const getTestName = (line) => {
-  return (
-    'types-node-' +
-    line
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replace('.d.ts', '')
-  )
+  return 'types-node-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replace('.d.ts', '')
 }
 
 const getAllTests = async (folder) => {

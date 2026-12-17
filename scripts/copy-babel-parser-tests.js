@@ -10,16 +10,7 @@ const REPO = 'https://github.com/babel/babel'
 const COMMIT = 'c25b64ae612b6eefd2a9681c56a4924a61113003'
 
 const getTestName = (baseName) => {
-  return (
-    'babel-parser-' +
-    baseName
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll(',', '')
-      .replaceAll('_', '-')
-  )
+  return 'babel-parser-' + baseName.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll(',', '').replaceAll('_', '-')
 }
 
 const getAllTests = async (folder) => {
@@ -55,13 +46,9 @@ const main = async () => {
   process.chdir(`${root}/.tmp/babel`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/babel/packages/babel-parser/src`,
-    `${root}/.tmp/babel-parser-src`,
-    {
-      recursive: true,
-    }
-  )
+  await cp(`${root}/.tmp/babel/packages/babel-parser/src`, `${root}/.tmp/babel-parser-src`, {
+    recursive: true,
+  })
   const allTests = await getAllTests(`${root}/.tmp/babel-parser-src`)
   await writeTestFiles(allTests)
 }

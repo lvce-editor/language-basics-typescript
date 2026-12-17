@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 const getTokens = (line) => {
   const { tokens } = tokenizeLine(line, structuredClone(initialLineState))
@@ -19,9 +15,7 @@ const getTokens = (line) => {
 }
 
 test('highlights readonly grouped array as a generic argument', () => {
-  const tokens = getTokens(
-    'const x: Readonly<Record<string, readonly (keyof Y)[]>> = {}'
-  )
+  const tokens = getTokens('const x: Readonly<Record<string, readonly (keyof Y)[]>> = {}')
   const start = tokens.findIndex(([, text]) => text === 'readonly')
   assert.deepEqual(tokens.slice(start), [
     ['KeywordModifier', 'readonly'],

@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-mock-open-api-declarations'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/api.d.ts`
   await FileSystem.writeFile(
@@ -31,9 +24,7 @@ interface NextApi {
   await Main.openUri(filePath)
 
   await expect(Locator('.Token.Text')).toHaveCount(0)
-  await expect(
-    Locator('.Token.KeywordModifier', { hasText: 'readonly' })
-  ).toHaveCount(9)
+  await expect(Locator('.Token.KeywordModifier', { hasText: 'readonly' })).toHaveCount(9)
   for (const name of [
     'mockOpenApiRequestGetAll',
     'mockOpenApiRequestReset',
@@ -45,11 +36,7 @@ interface NextApi {
   ]) {
     await expect(Locator('.Token.Function', { hasText: name })).toHaveText(name)
   }
-  await expect(Locator('.Token.TypePrimitive', { hasText: 'any' })).toHaveText(
-    'any'
-  )
-  await expect(
-    Locator('.Token.Type', { hasText: 'MockRequestInput' })
-  ).toHaveText('MockRequestInput')
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'any' })).toHaveText('any')
+  await expect(Locator('.Token.Type', { hasText: 'MockRequestInput' })).toHaveText('MockRequestInput')
   await expect(Locator('.Token.Class', { hasText: 'Promise' })).toHaveCount(7)
 }

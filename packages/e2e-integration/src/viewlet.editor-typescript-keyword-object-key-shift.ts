@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-keyword-object-key-shift'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/modifiers.ts`
   await FileSystem.writeFile(
@@ -25,15 +18,9 @@ const after = 1
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(
-    Locator('.Token.VariableName', { hasText: 'import' })
-  ).toHaveText('import')
+  await expect(Locator('.Token.VariableName', { hasText: 'import' })).toHaveText('import')
   await expect(Locator('.Token.Numeric', { hasText: '18' })).toHaveText('18')
-  await expect(
-    Locator('.Token.VariableName', { hasText: 'interface' })
-  ).toHaveText('interface')
-  await expect(Locator('.Token.VariableName', { hasText: 'after' })).toHaveText(
-    'after'
-  )
+  await expect(Locator('.Token.VariableName', { hasText: 'interface' })).toHaveText('interface')
+  await expect(Locator('.Token.VariableName', { hasText: 'after' })).toHaveText('after')
   await expect(Locator('.Token.Text')).toHaveCount(0)
 }

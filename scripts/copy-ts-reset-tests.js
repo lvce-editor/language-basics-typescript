@@ -10,15 +10,7 @@ const REPO = 'https://github.com/mattpocock/ts-reset'
 const COMMIT = '22f39a8da0b7b180abbf0ded45c46db6feb33771'
 
 const getTestName = (line) => {
-  return (
-    'ts-reset-' +
-    line
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replace('.d.ts', '')
-  )
+  return 'ts-reset-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replace('.d.ts', '')
 }
 
 const getAllTests = async (folder) => {

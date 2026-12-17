@@ -4,10 +4,7 @@ import { test } from 'node:test'
 import * as TypeScript from '../src/tokenizeTypeScript.js'
 import * as TypeScriptReact from '../src/tokenizeTypeScriptReact.js'
 
-const source = await readFile(
-  new URL('./cases/refresh-services.ts', import.meta.url),
-  'utf8'
-)
+const source = await readFile(new URL('./cases/refresh-services.ts', import.meta.url), 'utf8')
 
 for (const [language, tokenizer] of [
   ['TypeScript', TypeScript],
@@ -33,50 +30,16 @@ for (const [language, tokenizer] of [
       assert.equal(offset, line.length)
     }
 
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'Function' && text === 'getMemoryUsages'
-      )
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'Type' && text === 'ReadonlyMap')
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'Function' && text === 'getWorkers'
-      )
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'Type' && text === 'TrackedWorker')
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'KeywordModifier' && text === 'readonly'
-      )
-    )
-    assert.ok(
-      tokensByLine[18].some(
-        ([type, text]) => type === 'TypePrimitive' && text === 'number'
-      )
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'VariableName' && text === 'displayedWorkers'
-      )
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'KeywordModifier' && text === 'async'
-      )
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'Function' && text === 'refresh')
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'KeywordReturn' && text === 'return'
-      )
-    )
+    assert.ok(tokens.some(([type, text]) => type === 'Function' && text === 'getMemoryUsages'))
+    assert.ok(tokens.some(([type, text]) => type === 'Type' && text === 'ReadonlyMap'))
+    assert.ok(tokens.some(([type, text]) => type === 'Function' && text === 'getWorkers'))
+    assert.ok(tokens.some(([type, text]) => type === 'Type' && text === 'TrackedWorker'))
+    assert.ok(tokens.some(([type, text]) => type === 'KeywordModifier' && text === 'readonly'))
+    assert.ok(tokensByLine[18].some(([type, text]) => type === 'TypePrimitive' && text === 'number'))
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'displayedWorkers'))
+    assert.ok(tokens.some(([type, text]) => type === 'KeywordModifier' && text === 'async'))
+    assert.ok(tokens.some(([type, text]) => type === 'Function' && text === 'refresh'))
+    assert.ok(tokens.some(([type, text]) => type === 'KeywordReturn' && text === 'return'))
     assert.deepEqual(
       tokens.filter(([, text]) => text === 'try' || text === 'catch'),
       [
@@ -86,10 +49,6 @@ for (const [language, tokenizer] of [
         ['KeywordControl', 'catch'],
       ]
     )
-    assert.ok(
-      tokensByLine[15].some(
-        ([type, text]) => type === 'VariableName' && text === 'error'
-      )
-    )
+    assert.ok(tokensByLine[15].some(([type, text]) => type === 'VariableName' && text === 'error'))
   })
 }

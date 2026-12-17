@@ -139,9 +139,7 @@ for (const [language, tokenizer] of [
   })
 
   test(`${language} highlights a tuple parameter type followed by a boolean return type`, () => {
-    const [line] = tokenizeLines(tokenizer, [
-      'const hasEntry = (entry: [string, unknown]): boolean => true',
-    ])
+    const [line] = tokenizeLines(tokenizer, ['const hasEntry = (entry: [string, unknown]): boolean => true'])
 
     assert.deepEqual(line, [
       ['Keyword', 'const'],

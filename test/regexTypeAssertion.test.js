@@ -26,10 +26,7 @@ for (const [language, tokenizer] of [
   ['TSX', TypeScriptReact],
 ]) {
   test(`${language} highlights a regex literal followed by a chained type assertion`, () => {
-    const tokens = tokenizeSource(
-      tokenizer,
-      'const chevronMaskImage = /chevron-right\\.svg/ as unknown as string'
-    )
+    const tokens = tokenizeSource(tokenizer, 'const chevronMaskImage = /chevron-right\\.svg/ as unknown as string')
     assert.deepEqual(tokens, [
       ['Keyword', 'const'],
       ['VariableName', 'chevronMaskImage'],
@@ -43,10 +40,7 @@ for (const [language, tokenizer] of [
   })
 
   test(`${language} highlights a regex literal followed by a single type assertion`, () => {
-    const tokens = tokenizeSource(
-      tokenizer,
-      'const pattern = /a\\.b/ as string'
-    )
+    const tokens = tokenizeSource(tokenizer, 'const pattern = /a\\.b/ as string')
     assert.deepEqual(tokens.slice(3), [
       ['Regex', '/a\\.b/'],
       ['KeywordControl', 'as'],
@@ -72,21 +66,9 @@ for (const [language, tokenizer] of [
         '}',
       ].join('\n')
     )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'Regex' && text === '/chevron-right\\.svg/'
-      )
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'KeywordControl' && text === 'for')
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'Function' && text === 'toBeVisible'
-      )
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'Keyword' && text === 'const')
-    )
+    assert.ok(tokens.some(([type, text]) => type === 'Regex' && text === '/chevron-right\\.svg/'))
+    assert.ok(tokens.some(([type, text]) => type === 'KeywordControl' && text === 'for'))
+    assert.ok(tokens.some(([type, text]) => type === 'Function' && text === 'toBeVisible'))
+    assert.ok(tokens.some(([type, text]) => type === 'Keyword' && text === 'const'))
   })
 }

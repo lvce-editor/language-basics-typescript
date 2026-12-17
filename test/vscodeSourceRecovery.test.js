@@ -60,18 +60,11 @@ for (const [language, tokenizer] of [
           length += result.tokens[i]
         }
         assert.equal(length, line.length)
-        assert.ok(
-          !getTokenNames(tokenizer, result.tokens).includes('Text'),
-          `unexpected Text token in ${JSON.stringify(line)}`
-        )
+        assert.ok(!getTokenNames(tokenizer, result.tokens).includes('Text'), `unexpected Text token in ${JSON.stringify(line)}`)
         lineState = result
       }
       const { tokens } = tokenizer.tokenizeLine('const after = 1', lineState)
-      assert.deepEqual(getTokenNames(tokenizer, tokens).slice(0, 3), [
-        'Keyword',
-        'Whitespace',
-        'VariableName',
-      ])
+      assert.deepEqual(getTokenNames(tokenizer, tokens).slice(0, 3), ['Keyword', 'Whitespace', 'VariableName'])
     })
   }
 }

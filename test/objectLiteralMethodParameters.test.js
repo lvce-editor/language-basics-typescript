@@ -45,38 +45,12 @@ for (const [language, tokenizer] of [
 ]) {
   test(`${language} highlights primitives in object-literal method parameters`, () => {
     const tokens = tokenize(tokenizer)
-    assert.equal(
-      tokens.filter(
-        ([type, text]) => type === 'TypePrimitive' && text === 'string'
-      ).length,
-      3
-    )
-    assert.equal(
-      tokens.filter(
-        ([type, text]) => type === 'TypePrimitive' && text === 'number'
-      ).length,
-      3
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'String' && text === 'string')
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'Numeric' && text === '123')
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'KeywordReturn' && text === 'return'
-      )
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'VariableName' && text === 'nextValue'
-      )
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'VariableName' && text === 'nextNumber'
-      )
-    )
+    assert.equal(tokens.filter(([type, text]) => type === 'TypePrimitive' && text === 'string').length, 3)
+    assert.equal(tokens.filter(([type, text]) => type === 'TypePrimitive' && text === 'number').length, 3)
+    assert.ok(tokens.some(([type, text]) => type === 'String' && text === 'string'))
+    assert.ok(tokens.some(([type, text]) => type === 'Numeric' && text === '123'))
+    assert.ok(tokens.some(([type, text]) => type === 'KeywordReturn' && text === 'return'))
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'nextValue'))
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'nextNumber'))
   })
 }

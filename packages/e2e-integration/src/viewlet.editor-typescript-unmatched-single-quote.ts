@@ -1,15 +1,6 @@
 export const name = 'viewlet.editor-typescript-unmatched-single-quote'
 
-export const test = async ({
-  Command,
-  Editor,
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ Command, Editor, expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/single-quote.ts`
   const source = `const textColor = 'red'
@@ -24,18 +15,12 @@ const text = 'valid'
 
   const checkLaterLines = async (): Promise<void> => {
     await expect(Locator('.Token.Keyword', { hasText: 'const' })).toHaveCount(3)
-    await expect(
-      Locator('.Token.VariableName', { hasText: 'later' })
-    ).toHaveText('later')
+    await expect(Locator('.Token.VariableName', { hasText: 'later' })).toHaveText('later')
     await expect(Locator('.Token.Numeric', { hasText: '42' })).toHaveText('42')
     await expect(Locator('.Token.Comment')).toHaveCount(2)
     await expect(Locator('.Token.Comment', { hasText: '//' })).toHaveText('//')
-    await expect(
-      Locator('.Token.Comment', { hasText: ' keep this comment' })
-    ).toHaveText(' keep this comment')
-    await expect(Locator('.Token.String', { hasText: 'valid' })).toHaveText(
-      'valid'
-    )
+    await expect(Locator('.Token.Comment', { hasText: ' keep this comment' })).toHaveText(' keep this comment')
+    await expect(Locator('.Token.String', { hasText: 'valid' })).toHaveText('valid')
   }
   await checkLaterLines()
 

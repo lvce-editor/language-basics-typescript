@@ -4,10 +4,7 @@ import { test } from 'node:test'
 import * as TypeScript from '../src/tokenizeTypeScript.js'
 
 test('highlights array methods and comments after the concat overload in lib.es5.d.ts', async () => {
-  const source = await readFile(
-    new URL(import.meta.resolve('typescript/lib/lib.es5.d.ts')),
-    'utf8'
-  )
+  const source = await readFile(new URL(import.meta.resolve('typescript/lib/lib.es5.d.ts')), 'utf8')
   const expectedTokens = new Map([
     [
       'concat(...items: (T | ConcatArray<T>)[]): T[];',
@@ -18,12 +15,7 @@ test('highlights array methods and comments after the concat overload in lib.es5
     ],
     [
       '* Returns the index of the first occurrence of a value in an array.',
-      [
-        [
-          'Comment',
-          '* Returns the index of the first occurrence of a value in an array.',
-        ],
-      ],
+      [['Comment', '* Returns the index of the first occurrence of a value in an array.']],
     ],
     [
       'sort(compareFn?: (a: T, b: T) => number): this;',
@@ -61,19 +53,13 @@ test('highlights array methods and comments after the concat overload in lib.es5
     let offset = 0
     for (let index = 0; index < state.tokens.length; index += 2) {
       const length = state.tokens[index + 1]
-      tokens.push([
-        TypeScript.TokenMap[state.tokens[index]],
-        line.slice(offset, offset + length).trim(),
-      ])
+      tokens.push([TypeScript.TokenMap[state.tokens[index]], line.slice(offset, offset + length).trim()])
       offset += length
     }
     assert.equal(offset, line.length)
     for (const [type, text] of expected) {
       assert.ok(
-        tokens.some(
-          ([actualType, actualText]) =>
-            actualType === type && actualText === text
-        ),
+        tokens.some(([actualType, actualText]) => actualType === type && actualText === text),
         `Expected ${type} token "${text}" in "${line.trim()}"`
       )
     }

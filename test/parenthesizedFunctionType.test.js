@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 test('highlights an export after a parenthesized callback array', () => {
   for (const type of [
@@ -15,14 +11,9 @@ test('highlights an export after a parenthesized callback array', () => {
     '() => [number, boolean]',
     '() => { ready: boolean }',
   ]) {
-    let state = tokenizeLine(
-      `const callbacks: (${type})[] = []`,
-      structuredClone(initialLineState)
-    )
+    let state = tokenizeLine(`const callbacks: (${type})[] = []`, structuredClone(initialLineState))
     assert.ok(
-      state.tokens.every(
-        (token, index) => index % 2 !== 0 || TokenMap[token] !== 'Text'
-      ),
+      state.tokens.every((token, index) => index % 2 !== 0 || TokenMap[token] !== 'Text'),
       type
     )
     state = tokenizeLine('', state)
@@ -33,10 +24,7 @@ test('highlights an export after a parenthesized callback array', () => {
     let offset = 0
     for (let index = 0; index < state.tokens.length; index += 2) {
       const length = state.tokens[index + 1]
-      tokens.push([
-        TokenMap[state.tokens[index]],
-        line.slice(offset, offset + length),
-      ])
+      tokens.push([TokenMap[state.tokens[index]], line.slice(offset, offset + length)])
       offset += length
     }
 
@@ -47,8 +35,6 @@ test('highlights an export after a parenthesized callback array', () => {
       ['Whitespace', ' '],
       ['Function', 'waitUntilVisible'],
     ])
-    assert.ok(
-      tokens.some(([kind, text]) => kind === 'TypePrimitive' && text === 'void')
-    )
+    assert.ok(tokens.some(([kind, text]) => kind === 'TypePrimitive' && text === 'void'))
   }
 })
