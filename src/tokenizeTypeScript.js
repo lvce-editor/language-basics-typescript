@@ -338,8 +338,14 @@ const hasClosingTypeArguments = (part) => {
       if (depth === 0) {
         return true
       }
+    } else if (char === '(' && RE_INLINE_FUNCTION_TYPE.test(part.slice(i))) {
+      // Skip a function type type argument, such as `(...args: T[]) => U` in
+      // Readonly<Record<string, (...args: T[]) => U>>.
+      i = part.indexOf(')', i)
+    } else if (char === '=' && part[i + 1] === '>') {
+      i++
     } else if (char === ';' || char === '{' || char === '=' || char === '(') {
-      // Leave function types and object types to the existing parser.
+      // Leave other function types and object types to the existing parser.
       return false
     }
   }
@@ -1961,6 +1967,15 @@ export const tokenizeLine = (line, lineState) => {
           stack.pop()
           hasArrowFunctionParameterDefaultValue = true
           state = State.InsideMethodParameterDefaultValue
+        } else if (
+          stack.at(-1) === State.AfterTypeExpression &&
+          (next = part.match(RE_ARROW))
+        ) {
+          // The return type of a function type inside type arguments, such as
+          // `=> unknown` in Record<string, (a: string) => unknown>.
+          token = TokenType.Punctuation
+          stack.pop()
+          state = State.BeforeType
         } else if ((next = part.match(RE_EQUAL))) {
           token = TokenType.Punctuation
           // Array type suffixes push an AfterType state for each [] pair.
@@ -2030,7 +2045,8 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Punctuation
           if (
             parenthesizedTypeDepth > 0 ||
-            typeArgumentDepth > 0 ||
+            (typeArgumentDepth > 0 &&
+              stack.at(-1) !== State.AfterTypeExpression) ||
             tupleTypeDepth > 0 ||
             RE_COMMA_BEFORE_READONLY_PARENTHESIZED_ARRAY.test(part) ||
             (squareBracketDepth > 0 &&
@@ -2045,8 +2061,8 @@ export const tokenizeLine = (line, lineState) => {
             stack.pop()
             state = stack.pop() || State.TopLevelContent
           } else if (
-            isFunctionTypeAlias &&
-            stack.at(-1) === State.AfterTypeExpression
+            stack.at(-1) === State.AfterTypeExpression &&
+            (isFunctionTypeAlias || typeArgumentDepth > 0)
           ) {
             // Keep the closing-parenthesis state while parsing the next parameter.
             state = State.InsideTypeExpression
