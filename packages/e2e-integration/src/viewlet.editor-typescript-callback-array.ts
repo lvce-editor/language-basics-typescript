@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-callback-array'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/callbacks.ts`
   await FileSystem.writeFile(
@@ -33,13 +26,7 @@ export const notifyVisible = (): void => {
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(
-    Locator('.Token.Function', { hasText: 'waitUntilVisible' })
-  ).toHaveText('waitUntilVisible')
-  await expect(
-    Locator('.Token.KeywordImport', { hasText: 'export' })
-  ).toHaveCount(2)
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'void' })
-  ).toHaveCount(4)
+  await expect(Locator('.Token.Function', { hasText: 'waitUntilVisible' })).toHaveText('waitUntilVisible')
+  await expect(Locator('.Token.KeywordImport', { hasText: 'export' })).toHaveCount(2)
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'void' })).toHaveCount(4)
 }

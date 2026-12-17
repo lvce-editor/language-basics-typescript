@@ -1,16 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 for (const [position, precedingParameters] of [
-  [
-    'following named parameters',
-    ['  searchValue: string,', '  _args: readonly unknown[],'],
-  ],
+  ['following named parameters', ['  searchValue: string,', '  _args: readonly unknown[],']],
   ['first in the parameter list', []],
 ]) {
   test(`highlights a destructured async arrow parameter ${position}`, () => {
@@ -33,10 +26,7 @@ for (const [position, precedingParameters] of [
       const tokens = []
       for (let index = 0; index < state.tokens.length; index += 2) {
         const length = state.tokens[index + 1]
-        tokens.push([
-          TokenMap[state.tokens[index]],
-          line.slice(offset, offset + length),
-        ])
+        tokens.push([TokenMap[state.tokens[index]], line.slice(offset, offset + length)])
         offset += length
       }
       assert.equal(offset, line.length)
@@ -48,8 +38,7 @@ for (const [position, precedingParameters] of [
       return tokens
     })
 
-    const [parameter, returnType, , itemsLine, returnLine, , nextLine] =
-      tokenized.slice(1 + precedingParameters.length)
+    const [parameter, returnType, , itemsLine, returnLine, , nextLine] = tokenized.slice(1 + precedingParameters.length)
     assert.deepEqual(
       parameter.filter(([type]) => type === 'TypePrimitive'),
       [
@@ -58,23 +47,13 @@ for (const [position, precedingParameters] of [
         ['TypePrimitive', 'number'],
       ]
     )
-    assert.ok(
-      returnType.some(
-        ([type, text]) => type === 'Type' && text === 'ProtoVisibleItem'
-      )
-    )
-    assert.ok(
-      returnType.some(([type, text]) => type === 'Punctuation' && text === '=>')
-    )
+    assert.ok(returnType.some(([type, text]) => type === 'Type' && text === 'ProtoVisibleItem'))
+    assert.ok(returnType.some(([type, text]) => type === 'Punctuation' && text === '=>'))
     assert.deepEqual(itemsLine.slice(-2), [
       ['Punctuation', '['],
       ['Punctuation', ']'],
     ])
     assert.ok(returnLine.some(([type]) => type === 'KeywordReturn'))
-    assert.ok(
-      nextLine.some(
-        ([type, text]) => type === 'LanguageConstant' && text === 'true'
-      )
-    )
+    assert.ok(nextLine.some(([type, text]) => type === 'LanguageConstant' && text === 'true'))
   })
 }

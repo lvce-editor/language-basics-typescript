@@ -4,10 +4,7 @@ import { test } from 'node:test'
 import * as TypeScript from '../src/tokenizeTypeScript.js'
 import * as TypeScriptReact from '../src/tokenizeTypeScriptReact.js'
 
-const source = await readFile(
-  new URL('./cases/mock-open-api-declarations.ts', import.meta.url),
-  'utf8'
-)
+const source = await readFile(new URL('./cases/mock-open-api-declarations.ts', import.meta.url), 'utf8')
 
 for (const [language, tokenizer] of [
   ['TypeScript', TypeScript],
@@ -22,10 +19,7 @@ for (const [language, tokenizer] of [
       let offset = 0
       for (let index = 0; index < state.tokens.length; index += 2) {
         const length = state.tokens[index + 1]
-        tokens.push([
-          tokenizer.TokenMap[state.tokens[index]],
-          line.slice(offset, offset + length),
-        ])
+        tokens.push([tokenizer.TokenMap[state.tokens[index]], line.slice(offset, offset + length)])
         offset += length
       }
       assert.equal(offset, line.length)
@@ -51,9 +45,7 @@ for (const [language, tokenizer] of [
     }
     for (const type of ['MockOpenApi', 'NextApi', 'MockRequestInput']) {
       assert.ok(
-        tokens.some(
-          ([tokenType, text]) => tokenType === 'Type' && text === type
-        ),
+        tokens.some(([tokenType, text]) => tokenType === 'Type' && text === type),
         `${language} should classify ${type} as Type`
       )
     }

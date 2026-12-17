@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-new-array-spread'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/new-array-spread.ts`
   await FileSystem.writeFile(
@@ -22,7 +15,5 @@ const property = object.new
 
   await expect(Locator('.Token.KeywordNew')).toHaveText('new')
   await expect(Locator('.Token.Class', { hasText: 'Set' })).toHaveText('Set')
-  await expect(Locator('.Token.VariableName', { hasText: 'new' })).toHaveText(
-    'new'
-  )
+  await expect(Locator('.Token.VariableName', { hasText: 'new' })).toHaveText('new')
 }

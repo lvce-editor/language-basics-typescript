@@ -1,8 +1,4 @@
-import {
-  initialLineState as initialTypeScriptLineState,
-  TokenType,
-  tokenizeLine as tokenizeTypeScriptLine,
-} from './tokenizeTypeScript.js'
+import { initialLineState as initialTypeScriptLineState, TokenType, tokenizeLine as tokenizeTypeScriptLine } from './tokenizeTypeScript.js'
 
 export * from './tokenizeTypeScript.js'
 
@@ -83,12 +79,7 @@ const findTagEnd = (line, startOffset) => {
   return undefined
 }
 
-const getJsxTagRanges = (
-  line,
-  tokens,
-  wasInsideJsxTag,
-  previousJsxElementDepth
-) => {
+const getJsxTagRanges = (line, tokens, wasInsideJsxTag, previousJsxElementDepth) => {
   const ranges = []
   let insideJsxTag = wasInsideJsxTag
   let jsxElementDepth = previousJsxElementDepth
@@ -201,9 +192,7 @@ const applyTokenRanges = (tokens, ranges) => {
     const range = ranges[rangeIndex]
     const isHighlighted = range && range.start <= start && end <= range.end
     const key = isHighlighted ? `range-${rangeIndex}` : `token-${segmentIndex}`
-    const tokenType = isHighlighted
-      ? range.tokenType
-      : tokenSegments[segmentIndex].tokenType
+    const tokenType = isHighlighted ? range.tokenType : tokenSegments[segmentIndex].tokenType
     if (key === previousKey) {
       highlightedTokens[highlightedTokens.length - 1] += end - start
     } else {

@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-template-interpolation-type'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/template-interpolation.ts`
   await FileSystem.writeFile(
@@ -23,15 +16,9 @@ export const test = async ({
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(Locator('.Token.VariableName', { hasText: 'type' })).toHaveCount(
-    4
-  )
+  await expect(Locator('.Token.VariableName', { hasText: 'type' })).toHaveCount(4)
   await expect(Locator('.Token.VariableName', { hasText: 'id' })).toHaveCount(2)
   await expect(Locator('.Token.KeywordReturn')).toHaveText('return')
-  await expect(
-    Locator('.Token.Function', { hasText: 'startsWith' })
-  ).toHaveText('startsWith')
-  await expect(
-    Locator('.Token.LanguageConstant', { hasText: 'undefined' })
-  ).toHaveCount(1)
+  await expect(Locator('.Token.Function', { hasText: 'startsWith' })).toHaveText('startsWith')
+  await expect(Locator('.Token.LanguageConstant', { hasText: 'undefined' })).toHaveCount(1)
 }

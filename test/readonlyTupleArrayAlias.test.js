@@ -12,15 +12,10 @@ for (const [language, tokenizer] of [
       'type CacheHeaders = Readonly<Headers> | readonly (readonly [string, string])[]',
       structuredClone(tokenizer.initialLineState)
     )
-    const { tokens } = tokenizer.tokenizeLine(
-      'type CacheRequest = string | Readonly<URL>',
-      previous
-    )
+    const { tokens } = tokenizer.tokenizeLine('type CacheRequest = string | Readonly<URL>', previous)
 
     assert.deepEqual(
-      tokens.map((value, index) =>
-        index % 2 ? value : tokenizer.TokenMap[value]
-      ),
+      tokens.map((value, index) => (index % 2 ? value : tokenizer.TokenMap[value])),
       [
         'Keyword',
         4,

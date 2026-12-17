@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 for (const annotation of [
   'readonly string[] | { readonly results: readonly string[] }',
@@ -41,10 +37,7 @@ for (const annotation of [
 }
 
 test('continues a union after its object member', () => {
-  const declaration = tokenizeLine(
-    'let response: readonly string[] | { readonly results: readonly string[] }',
-    structuredClone(initialLineState)
-  )
+  const declaration = tokenizeLine('let response: readonly string[] | { readonly results: readonly string[] }', structuredClone(initialLineState))
   const { tokens } = tokenizeLine('  | Unavailable', declaration)
   assert.deepEqual(
     tokens.map((value, index) => (index % 2 ? value : TokenMap[value])),

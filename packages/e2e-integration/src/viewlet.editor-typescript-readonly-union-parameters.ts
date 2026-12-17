@@ -1,14 +1,7 @@
 // cspell:words Pids
 export const name = 'viewlet.editor-typescript-readonly-union-parameters'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/processes.ts`
   await FileSystem.writeFile(
@@ -32,15 +25,9 @@ const nextValue = 123
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'number' })
-  ).toHaveText('number')
-  await expect(Locator('.Token.Type', { hasText: 'ProcessInfo' })).toHaveText(
-    'ProcessInfo'
-  )
-  await expect(
-    Locator('.Token.Type', { hasText: 'VisibleProcess' })
-  ).toHaveText('VisibleProcess')
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'number' })).toHaveText('number')
+  await expect(Locator('.Token.Type', { hasText: 'ProcessInfo' })).toHaveText('ProcessInfo')
+  await expect(Locator('.Token.Type', { hasText: 'VisibleProcess' })).toHaveText('VisibleProcess')
   await expect(Locator('.Token.KeywordReturn')).toHaveCount(3)
   await expect(Locator('.Token.Numeric', { hasText: '123' })).toHaveText('123')
 }

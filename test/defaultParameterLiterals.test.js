@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 const tokenize = (source) => {
   let state = structuredClone(initialLineState)
@@ -24,30 +20,17 @@ const tokenize = (source) => {
 }
 
 test('highlights literals in default parameters for functions and methods', () => {
-  const tokens =
-    tokenize(`const arrow = (enabled = true, disabled = false, count = 42, label = 'ready') => enabled
+  const tokens = tokenize(`const arrow = (enabled = true, disabled = false, count = 42, label = 'ready') => enabled
 function create(enabled = true, disabled = false, count = 42, label = 'ready') {}
 class Example {
   method(enabled = true, disabled = false, count = 42, label = 'ready') {}
 }`)
 
   for (const literal of ['true', 'false']) {
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'LanguageConstant' && text === literal
-      )
-    )
+    assert.ok(tokens.some(([type, text]) => type === 'LanguageConstant' && text === literal))
   }
   assert.ok(tokens.some(([type, text]) => type === 'Numeric' && text === '42'))
-  assert.ok(
-    tokens.some(([type, text]) => type === 'String' && text === 'ready')
-  )
-  assert.ok(
-    tokens.some(([type, text]) => type === 'VariableName' && text === 'enabled')
-  )
-  assert.ok(
-    tokens.some(
-      ([type, text]) => type === 'VariableName' && text === 'disabled'
-    )
-  )
+  assert.ok(tokens.some(([type, text]) => type === 'String' && text === 'ready'))
+  assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'enabled'))
+  assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'disabled'))
 })

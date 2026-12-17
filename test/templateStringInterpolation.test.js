@@ -27,9 +27,7 @@ for (const [name, Tokenizer] of [
   test(`${name} highlights template string interpolations`, () => {
     const tokens = getTokens(
       Tokenizer,
-      'const value = `prefix ${visiblePort.port} count ${count + 1} suffix`\n' +
-        'const escaped = `\\${notCode} ${value}`\n' +
-        'const after = value'
+      'const value = `prefix ${visiblePort.port} count ${count + 1} suffix`\n' + 'const escaped = `\\${notCode} ${value}`\n' + 'const after = value'
     )
 
     assert.deepEqual(
@@ -40,52 +38,25 @@ for (const [name, Tokenizer] of [
         ['Punctuation', '${'],
       ]
     )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'VariableName' && text === 'visiblePort'
-      )
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'VariableName' && text === 'port')
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'VariableName' && text === 'count')
-    )
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'visiblePort'))
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'port'))
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'count'))
     assert.ok(tokens.some(([type, text]) => type === 'Numeric' && text === '1'))
-    assert.ok(
-      tokens.some(([type, text]) => type === 'String' && text === '\\$')
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'String' && text === '{notCode} ')
-    )
+    assert.ok(tokens.some(([type, text]) => type === 'String' && text === '\\$'))
+    assert.ok(tokens.some(([type, text]) => type === 'String' && text === '{notCode} '))
     assert.equal(
-      tokens.some(
-        ([type, text]) => type === 'VariableName' && text === 'notCode'
-      ),
+      tokens.some(([type, text]) => type === 'VariableName' && text === 'notCode'),
       false
     )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'VariableName' && text === 'after')
-    )
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'after'))
   })
 
   test(`${name} keeps an unfinished interpolation recoverable`, () => {
-    const tokens = getTokens(
-      Tokenizer,
-      'const value = `prefix ${visiblePort.port\n' +
-        '} suffix`\n' +
-        'const after = value'
-    )
+    const tokens = getTokens(Tokenizer, 'const value = `prefix ${visiblePort.port\n' + '} suffix`\n' + 'const after = value')
 
-    assert.ok(
-      tokens.some(([type, text]) => type === 'VariableName' && text === 'port')
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'String' && text === ' suffix')
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'VariableName' && text === 'after')
-    )
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'port'))
+    assert.ok(tokens.some(([type, text]) => type === 'String' && text === ' suffix'))
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'after'))
   })
 
   test(`${name} restores arrow function highlighting after a typed template`, () => {
@@ -98,31 +69,11 @@ for (const [name, Tokenizer] of [
       '}'
     const tokens = getTokens(Tokenizer, source)
 
-    assert.ok(
-      tokens.some(([type, text]) => type === 'VariableName' && text === 'type')
-    )
-    assert.ok(
-      tokens.some(([type, text]) => type === 'VariableName' && text === 'id')
-    )
-    assert.equal(
-      tokens.filter(([type, text]) => type === 'Punctuation' && text === '${')
-        .length,
-      3
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'KeywordReturn' && text === 'return'
-      )
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'Function' && text === 'startsWith'
-      )
-    )
-    assert.ok(
-      tokens.some(
-        ([type, text]) => type === 'LanguageConstant' && text === 'undefined'
-      )
-    )
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'type'))
+    assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'id'))
+    assert.equal(tokens.filter(([type, text]) => type === 'Punctuation' && text === '${').length, 3)
+    assert.ok(tokens.some(([type, text]) => type === 'KeywordReturn' && text === 'return'))
+    assert.ok(tokens.some(([type, text]) => type === 'Function' && text === 'startsWith'))
+    assert.ok(tokens.some(([type, text]) => type === 'LanguageConstant' && text === 'undefined'))
   })
 }

@@ -1,14 +1,6 @@
-export const name =
-  'viewlet.editor-typescript-catch-after-declaration-annotation'
+export const name = 'viewlet.editor-typescript-catch-after-declaration-annotation'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/measure.ts`
   await FileSystem.writeFile(
@@ -30,10 +22,6 @@ export const test = async ({
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(
-    Locator('.Token.KeywordControl', { hasText: 'catch' })
-  ).toHaveText('catch')
-  await expect(
-    Locator('.Token.VariableName', { hasText: 'fallbackTextWidth' })
-  ).toHaveText('fallbackTextWidth')
+  await expect(Locator('.Token.KeywordControl', { hasText: 'catch' })).toHaveText('catch')
+  await expect(Locator('.Token.VariableName', { hasText: 'fallbackTextWidth' })).toHaveText('fallbackTextWidth')
 }

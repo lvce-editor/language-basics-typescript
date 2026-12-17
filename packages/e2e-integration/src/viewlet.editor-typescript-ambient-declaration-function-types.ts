@@ -1,14 +1,6 @@
-export const name =
-  'viewlet.editor-typescript-ambient-declaration-function-types'
+export const name = 'viewlet.editor-typescript-ambient-declaration-function-types'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/RendererWorker.d.ts`
   await FileSystem.writeFile(
@@ -29,30 +21,14 @@ const nextValue = 123
   await Main.openUri(filePath)
 
   await expect(Locator('.Token.Text')).toHaveCount(0)
-  await expect(
-    Locator('.Token.KeywordDeclare', { hasText: 'declare' })
-  ).toHaveCount(6)
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'string' })
-  ).toHaveCount(3)
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'unknown' })
-  ).toHaveText('unknown')
-  await expect(Locator('.Token.TypePrimitive', { hasText: 'any' })).toHaveCount(
-    3
-  )
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'number' })
-  ).toHaveText('number')
-  await expect(Locator('.Token.Class', { hasText: 'MessagePort' })).toHaveCount(
-    2
-  )
-  await expect(Locator('.Token.Type', { hasText: 'Readonly' })).toHaveText(
-    'Readonly'
-  )
-  await expect(Locator('.Token.Type', { hasText: 'Record' })).toHaveText(
-    'Record'
-  )
+  await expect(Locator('.Token.KeywordDeclare', { hasText: 'declare' })).toHaveCount(6)
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'string' })).toHaveCount(3)
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'unknown' })).toHaveText('unknown')
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'any' })).toHaveCount(3)
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'number' })).toHaveText('number')
+  await expect(Locator('.Token.Class', { hasText: 'MessagePort' })).toHaveCount(2)
+  await expect(Locator('.Token.Type', { hasText: 'Readonly' })).toHaveText('Readonly')
+  await expect(Locator('.Token.Type', { hasText: 'Record' })).toHaveText('Record')
   for (const name of [
     'dispose',
     'invoke',
@@ -63,13 +39,9 @@ const nextValue = 123
     'firstHandler',
     'secondHandler',
   ]) {
-    await expect(Locator('.Token.VariableName', { hasText: name })).toHaveText(
-      name
-    )
+    await expect(Locator('.Token.VariableName', { hasText: name })).toHaveText(name)
     await expect(Locator('.Token.Type', { hasText: name })).toHaveCount(0)
   }
-  await expect(Locator('.Token.VariableName', { hasText: 'rpcId' })).toHaveText(
-    'rpcId'
-  )
+  await expect(Locator('.Token.VariableName', { hasText: 'rpcId' })).toHaveText('rpcId')
   await expect(Locator('.Token.Numeric', { hasText: '123' })).toHaveText('123')
 }

@@ -198,8 +198,7 @@ const RE_STRING_DOUBLE_QUOTE_CONTENT = /^[^\\"]+/
 const RE_NUMERIC = /^(?:-)?\d+/
 const RE_COLON = /^\:/
 const RE_COLON_OPTIONAL = /^\??\:/
-const TYPE_PRIMITIVE_PATTERN =
-  '(?:string|boolean|number|bigint|symbol|void|any|null|undefined|object|true|false|unknown)'
+const TYPE_PRIMITIVE_PATTERN = '(?:string|boolean|number|bigint|symbol|void|any|null|undefined|object|true|false|unknown)'
 const RE_TYPE_PRIMITIVE = new RegExp(`^${TYPE_PRIMITIVE_PATTERN}\\b`)
 
 const RE_EQUAL = /^=/
@@ -208,8 +207,7 @@ const RE_PARAMETER_DEFAULT_WHITESPACE = /^\s+(?==(?!>))/
 const RE_SEMICOLON = /^;/
 const RE_KEYWORD_CONST = /^const\b/
 const RE_KEYWORD_VARIABLE_DECLARATION = /^(?:const|let|var)\b/
-const RE_USING_DECLARATION =
-  /^using\b(?=\s+(?:[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*|[\{\[]))/
+const RE_USING_DECLARATION = /^using\b(?=\s+(?:[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*|[\{\[]))/
 const RE_KEYWORD_LET = /^(?:let)\b/
 const RE_KEYWORD_ENUM = /^(?:enum)\b/
 const RE_KEYWORD_CLASS = /^(?:class)\b/
@@ -228,8 +226,7 @@ const RE_REGEX =
 const RE_ANYTHING_UNTIL_END = /^.+/s
 const RE_CURLY_OPEN = /^\{/
 const RE_CURLY_CLOSE = /^\}/
-const RE_KEYWORD_CLASS_PROPERTY_MODIFIER =
-  /^(?:override|public|protected|private|readonly|accessor)\b/
+const RE_KEYWORD_CLASS_PROPERTY_MODIFIER = /^(?:override|public|protected|private|readonly|accessor)\b/
 
 const RE_VERTICAL_LINE = /^\|/
 const RE_ROUND_OPEN = /^\(/
@@ -255,10 +252,8 @@ const RE_METHOD_NAME = /^[\w\d]+(?=\s*(\(|\:\s*function|\:\s*\())/
 // Leave parenthesized function types to the type-expression parser.
 const RE_OPTIONAL_CALLBACK_NAME = /^[\w\d]+(?=\s*\?\:\s*\((?!\s*\())/
 const RE_GENERIC_FUNCTION_CALL_NAME = /^[\w]+(?=<(?:[^<>\n]|<[^<>\n]*>)+>\s*\()/
-const RE_FUNCTION_CALL_NAME =
-  /^[\w]+(?=\s*(\(|\=\s*function|\=\s*async\b|\=\s*\())/
-const RE_GENERIC_ARROW_FUNCTION_NAME =
-  /^[\w]+(?=\s*=\s*<(?:[^<>\n]|<[^<>\n]*>)+>\s*\()/
+const RE_FUNCTION_CALL_NAME = /^[\w]+(?=\s*(\(|\=\s*function|\=\s*async\b|\=\s*\())/
+const RE_GENERIC_ARROW_FUNCTION_NAME = /^[\w]+(?=\s*=\s*<(?:[^<>\n]|<[^<>\n]*>)+>\s*\()/
 const RE_PARENTHESIZED_AWAIT_VARIABLE_NAME = /^[\w]+(?=\s*=\s*\(\s*await\b)/
 
 const RE_PROPERTY_PARENTHESIZED_TYPE = /^[\w$]+\s*\??\s*:\s*\(/
@@ -288,8 +283,7 @@ const isPropertyParenthesizedType = (part) => {
 }
 
 // `type` only starts a declaration when an alias name and `=` or `<` follow.
-const RE_TYPE_ALIAS_DECLARATION =
-  /^type(?:\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*(?:<|=(?![=>])|$)|\s*$)/
+const RE_TYPE_ALIAS_DECLARATION = /^type(?:\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*(?:<|=(?![=>])|$)|\s*$)/
 // Keywords are property names in object literals, e.g. `{ import: 1 }`.
 const RE_KEYWORD_PROPERTY_NAME = /^[a-z]+(?=\s*\??:(?!:))/
 const RE_KEYWORD_PROPERTY_PREFIX = /(?:^|[{,;])\s*$/
@@ -310,11 +304,7 @@ const isParenthesizedTypeStart = (part) => {
       if (depth === 0) {
         const rest = part.slice(i + 1)
         // Leave grouped function and constructor types to the existing parser.
-        return (
-          !/^\s*=>/.test(rest) &&
-          !/^\s*$/.test(rest) &&
-          !part.slice(0, i).includes('=>')
-        )
+        return !/^\s*=>/.test(rest) && !/^\s*$/.test(rest) && !part.slice(0, i).includes('=>')
       }
     } else if (char === "'" || char === '"' || char === '`') {
       return false
@@ -348,9 +338,7 @@ const hasClosingTypeArguments = (part) => {
 
 const isParenthesizedFunctionDeclaration = (line, index) => {
   const part = line.slice(index)
-  const match = part.match(
-    /^[\w]+\s*=\s*(?:async\s+)?(?:<(?:[^<>\n]|<[^<>\n]*>)+>\s*)?\(/
-  )
+  const match = part.match(/^[\w]+\s*=\s*(?:async\s+)?(?:<(?:[^<>\n]|<[^<>\n]*>)+>\s*)?\(/)
   if (!match) {
     return true
   }
@@ -368,18 +356,12 @@ const isParenthesizedFunctionDeclaration = (line, index) => {
   return true
 }
 
-const RE_ARROW_FUNCTION_PARAMETERS_START =
-  /(?:^|\s)(?:const|let|var)\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*=\s*(?:async\s+)?\($/
-const RE_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS_START =
-  /(?:^|\s)(?:const|let|var)\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*=\s*(?:async\s+)?<$/
-const RE_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS_END =
-  /^<(?:[^<>\n]|<[^<>\n]*>)+>\s*\(\s*$/
-const RE_UNAMBIGUOUS_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS =
-  /^<[^>\n]*(?:extends\b|,|=)/
-const RE_SINGLE_LINE_GENERIC_ARROW_FUNCTION =
-  /^<(?:[^<>\n]|<[^<>\n]*>)+>\s*\((?:[^()\n]|\([^()\n]*\))*\)\s*(?::[^=\n]+)?=>/
-const RE_ARROW_FUNCTION_PARAMETER_NAME =
-  /^[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*(?=\??\s*:)/
+const RE_ARROW_FUNCTION_PARAMETERS_START = /(?:^|\s)(?:const|let|var)\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*=\s*(?:async\s+)?\($/
+const RE_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS_START = /(?:^|\s)(?:const|let|var)\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*=\s*(?:async\s+)?<$/
+const RE_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS_END = /^<(?:[^<>\n]|<[^<>\n]*>)+>\s*\(\s*$/
+const RE_UNAMBIGUOUS_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS = /^<[^>\n]*(?:extends\b|,|=)/
+const RE_SINGLE_LINE_GENERIC_ARROW_FUNCTION = /^<(?:[^<>\n]|<[^<>\n]*>)+>\s*\((?:[^()\n]|\([^()\n]*\))*\)\s*(?::[^=\n]+)?=>/
+const RE_ARROW_FUNCTION_PARAMETER_NAME = /^[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*(?=\??\s*:)/
 const RE_DESTRUCTURED_PARAMETER_END = /^\s*[}\]]\s*$/
 const RE_DESTRUCTURED_PARAMETER_ANNOTATION = /^:\s*[\w$]+\s*\)\s*:/
 
@@ -406,11 +388,8 @@ const RE_KEYWORD_READONLY = /^readonly\b/
 const RE_KEYWORD_TYPE_PARAMETER_MODIFIER = /^(?:const|in|out|readonly)\b/
 const RE_KEYWORD_ASYNC = /^async\b/
 const RE_KEYWORD_AS = /^as\b/
-const RE_TYPE_ASSERTION =
-  /^as\s+(?:(?:const|readonly)\b|(?:Record|Readonly)\s*<|\{)/
-const RE_PRIMITIVE_TYPE_ASSERTION = new RegExp(
-  `^as\\s+${TYPE_PRIMITIVE_PATTERN}\\b`
-)
+const RE_TYPE_ASSERTION = /^as\s+(?:(?:const|readonly)\b|(?:Record|Readonly)\s*<|\{)/
+const RE_PRIMITIVE_TYPE_ASSERTION = new RegExp(`^as\\s+${TYPE_PRIMITIVE_PATTERN}\\b`)
 const RE_TYPE_ASSERTION_NEXT_LINE = /^as\s*$/
 const RE_KEYWORD_FROM = /^from\b/
 const RE_KEYWORD_GLOBAL = /^global\b/
@@ -432,32 +411,23 @@ const RE_ANYTHING_BUT_SEMICOLON_UNTIL_END = /^[^;]+/s
 const RE_ENDS_WITH_EQUAL = /\=\s+$/
 const RE_OBJECT_ARGUMENT_START = /(?:,|\()\s*$/
 const RE_NAMED_ARROW_FUNCTION_TYPE = /(?:\:|\<)\s*([A-Z_\$][\w\$]*)/g
-const RE_FUNCTION_TYPE_WITH_MULTIPLE_NAMED_PARAMETERS =
-  /^\s*type\s+\w+\s*=\s*\([^)]*:\s*[A-Z_\$][\w\$]*\s*,[^)]*:\s*[A-Z_\$][\w\$]*\s*\)\s*=>/
+const RE_FUNCTION_TYPE_WITH_MULTIPLE_NAMED_PARAMETERS = /^\s*type\s+\w+\s*=\s*\([^)]*:\s*[A-Z_\$][\w\$]*\s*,[^)]*:\s*[A-Z_\$][\w\$]*\s*\)\s*=>/
 const RE_INLINE_FUNCTION_TYPE = /^\([^()]*\)\s*=>/
-const RE_PARENTHESIZED_FUNCTION_ARRAY_TYPE =
-  /^\(\s*\([^()]*\)\s*=>[^()]*\)\s*\[/
-const RE_PARENTHESIZED_UNION_ARRAY =
-  /^\(\s*(?:[\w$]+|"[^"]*"|'[^']*')(?:\s*\|\s*(?:[\w$]+|"[^"]*"|'[^']*'))+\s*\)\s*\[/
-const RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS =
-  /^\((?=[^)]*\|)[^)]*\)\s*\[/
+const RE_PARENTHESIZED_FUNCTION_ARRAY_TYPE = /^\(\s*\([^()]*\)\s*=>[^()]*\)\s*\[/
+const RE_PARENTHESIZED_UNION_ARRAY = /^\(\s*(?:[\w$]+|"[^"]*"|'[^']*')(?:\s*\|\s*(?:[\w$]+|"[^"]*"|'[^']*'))+\s*\)\s*\[/
+const RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS = /^\((?=[^)]*\|)[^)]*\)\s*\[/
 const RE_READONLY_PARENTHESIZED_ARRAY_START = /:\s*readonly\s*$/
 // A readonly grouped array after a comma, such as Record<string, readonly (keyof T)[]>.
 const RE_COMMA_BEFORE_READONLY_PARENTHESIZED_ARRAY = /^,\s*readonly\s*\(/
 const RE_FUNCTION_PARAMETER_END = /^\)\s*=>/
 const RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER = /^\{[^}]+\}\s*:\s*(?:[\w$]|\{)/
-const RE_FUNCTION_TYPE_ALIAS =
-  /^\s*(?:export\s+)?type\s+\w+(?:\s*<[^>]+>)?\s*=\s*(?:<[^>]+>\s*)?\([^)]*\)\s*=>/
-const RE_AMBIENT_FUNCTION_TYPE_DECLARATION =
-  /^\s*(?:export\s+)?declare\s+const\s+\w+\s*:\s*.*=>/
-const RE_GENERIC_FUNCTION_TYPE_ALIAS_START =
-  /^\s*(?:export\s+)?type\s+\w+(?:\s*<[^>]+>)?\s*=\s*$/
+const RE_FUNCTION_TYPE_ALIAS = /^\s*(?:export\s+)?type\s+\w+(?:\s*<[^>]+>)?\s*=\s*(?:<[^>]+>\s*)?\([^)]*\)\s*=>/
+const RE_AMBIENT_FUNCTION_TYPE_DECLARATION = /^\s*(?:export\s+)?declare\s+const\s+\w+\s*:\s*.*=>/
+const RE_GENERIC_FUNCTION_TYPE_ALIAS_START = /^\s*(?:export\s+)?type\s+\w+(?:\s*<[^>]+>)?\s*=\s*$/
 const RE_EXPORTED_ARROW_FUNCTION_WITH_NAMED_PARAMETER =
   /^\s*export\s+const\s+\w+\s*=\s*(?:async\s+)?\(\w+\s*:\s*[A-Z_\$][\w\$]*\)\s*(?::\s*[A-Z_\$][\w\$]*(?:<[^>]+>)?)?\s*=>/
-const RE_RETURNED_ARROW_FUNCTION_WITH_TYPED_BINDING_PATTERN =
-  /^\s*return\s+\(\w+\s*:\s*[A-Z_\$][\w\$]*\s*,\s*\{[^}]+\}\s*:\s*\{.*=>.*\}\)\s*:/
-const RE_SIMPLE_TYPE_QUERY =
-  /^\s*type\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*=\s*typeof\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*$/
+const RE_RETURNED_ARROW_FUNCTION_WITH_TYPED_BINDING_PATTERN = /^\s*return\s+\(\w+\s*:\s*[A-Z_\$][\w\$]*\s*,\s*\{[^}]+\}\s*:\s*\{.*=>.*\}\)\s*:/
+const RE_SIMPLE_TYPE_QUERY = /^\s*type\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*=\s*typeof\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\s*$/
 const RE_PROPERTY_TYPE_QUERY =
   /^\s*(?:(?:readonly\s+)?[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*\??|(?:export\s+)?declare\s+(?:const|let|var)\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*)\s*:\s*typeof\s+[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*(?:\.[\#\$a-zA-Z\_][\$a-zA-Z\_\d]*)+\s*;?\s*$/
 
@@ -466,11 +436,7 @@ const isUsingDeclaration = (line, index) => {
     return false
   }
   const prefix = line.slice(0, index)
-  return (
-    prefix.trim() === '' ||
-    /[;{}]\s*$/.test(prefix) ||
-    /^\s*(?:for\s*\(\s*(?:await\s+)?|await\s*)$/.test(prefix)
-  )
+  return prefix.trim() === '' || /[;{}]\s*$/.test(prefix) || /^\s*(?:for\s*\(\s*(?:await\s+)?|await\s*)$/.test(prefix)
 }
 
 const highlightNamedArrowFunctionTypes = (line, tokens) => {
@@ -501,28 +467,17 @@ const highlightNamedArrowFunctionTypes = (line, tokens) => {
     const length = tokens[index + 1]
     const end = offset + length
     let tokenOffset = offset
-    while (
-      rangeIndex < typeRanges.length &&
-      typeRanges[rangeIndex].end <= tokenOffset
-    ) {
+    while (rangeIndex < typeRanges.length && typeRanges[rangeIndex].end <= tokenOffset) {
       rangeIndex++
     }
-    while (
-      rangeIndex < typeRanges.length &&
-      typeRanges[rangeIndex].start < end
-    ) {
+    while (rangeIndex < typeRanges.length && typeRanges[rangeIndex].start < end) {
       const range = typeRanges[rangeIndex]
       if (range.start > tokenOffset) {
         highlightedTokens.push(token, range.start - tokenOffset)
       }
       const highlightedStart = Math.max(range.start, tokenOffset)
       const highlightedEnd = Math.min(range.end, end)
-      highlightedTokens.push(
-        token === TokenType.Text || token === TokenType.VariableName
-          ? TokenType.Type
-          : token,
-        highlightedEnd - highlightedStart
-      )
+      highlightedTokens.push(token === TokenType.Text || token === TokenType.VariableName ? TokenType.Type : token, highlightedEnd - highlightedStart)
       tokenOffset = highlightedEnd
       if (range.end <= end) {
         rangeIndex++
@@ -559,21 +514,12 @@ const RE_DESTRUCTURED_ARROW_FUNCTION_TYPES = new RegExp(
   `[}\\]]\\s*:\\s*(${SIMPLE_TYPE_PATTERN})\\s*\\)\\s*(?::\\s*(${SIMPLE_TYPE_PATTERN}))?\\s*=>`,
   'g'
 )
-const RE_ARROW_FUNCTION_RETURN_TYPE = new RegExp(
-  `^\\s*}\\)\\s*:\\s*(${SIMPLE_TYPE_PATTERN})\\s*=>`,
-  'g'
-)
+const RE_ARROW_FUNCTION_RETURN_TYPE = new RegExp(`^\\s*}\\)\\s*:\\s*(${SIMPLE_TYPE_PATTERN})\\s*=>`, 'g')
 const RE_PARAMETER_TYPE = new RegExp(`:\\s*(${SIMPLE_TYPE_PATTERN})`, 'g')
-const RE_FUNCTION_PARAMETER_TYPE = new RegExp(
-  `(?:^|[(,])\\s*(?:\\.\\.\\.)?${IDENTIFIER_PATTERN}\\??\\s*:\\s*(${SIMPLE_TYPE_PATTERN})`,
-  'g'
-)
+const RE_FUNCTION_PARAMETER_TYPE = new RegExp(`(?:^|[(,])\\s*(?:\\.\\.\\.)?${IDENTIFIER_PATTERN}\\??\\s*:\\s*(${SIMPLE_TYPE_PATTERN})`, 'g')
 const RE_TYPE_NAME = new RegExp(IDENTIFIER_PATTERN, 'g')
 // String literal types are matched so that their contents are skipped, not typed.
-const RE_TYPE_NAME_OR_STRING_LITERAL = new RegExp(
-  `${STRING_LITERAL_TYPE_PATTERN}|${IDENTIFIER_PATTERN}`,
-  'g'
-)
+const RE_TYPE_NAME_OR_STRING_LITERAL = new RegExp(`${STRING_LITERAL_TYPE_PATTERN}|${IDENTIFIER_PATTERN}`, 'g')
 const TYPE_IDENTIFIER_PATTERN = '[A-Z_\\$][\\w\\$]*'
 const RE_GENERIC_TYPE_ARGUMENTS = new RegExp(
   `${TYPE_IDENTIFIER_PATTERN}<\\s*(${TYPE_PRIMITIVE_PATTERN})\\s*,\\s*(${SIMPLE_TYPE_PATTERN}(?:\\s*,\\s*${SIMPLE_TYPE_PATTERN})*)\\s*>`,
@@ -619,10 +565,7 @@ const getFunctionParameterTypeOffsets = (line) => {
 
 const getObjectTypePrimitiveOffsets = (line) => {
   const offsets = new Map()
-  const propertyTypePattern = new RegExp(
-    `${IDENTIFIER_PATTERN}\\??\\s*:\\s*(${TYPE_PRIMITIVE_PATTERN})\\b`,
-    'g'
-  )
+  const propertyTypePattern = new RegExp(`${IDENTIFIER_PATTERN}\\??\\s*:\\s*(${TYPE_PRIMITIVE_PATTERN})\\b`, 'g')
   for (const match of line.matchAll(propertyTypePattern)) {
     const typeOffset = match.index + match[0].lastIndexOf(match[1])
     offsets.set(typeOffset, TokenType.TypePrimitive)
@@ -646,8 +589,7 @@ const getArrowFunctionTypeOffsets = (line) => {
     for (const parameterMatch of parameters.matchAll(RE_PARAMETER_TYPE)) {
       const parameterType = parameterMatch[1]
       const parameterOffset = parametersOffset + parameterMatch.index
-      const parameterTypeOffset =
-        parameterOffset + parameterMatch[0].indexOf(parameterType)
+      const parameterTypeOffset = parameterOffset + parameterMatch[0].indexOf(parameterType)
       addTypeOffsets(offsets, parameterType, parameterTypeOffset)
     }
     const returnType = match[2]
@@ -713,24 +655,16 @@ export const tokenizeLine = (line, lineState) => {
   let functionParameterDepth = lineState.functionParameterDepth || 0
   let functionParameterBraceDepth = lineState.functionParameterBraceDepth || 0
   let isObjectMethodParameters = lineState.isObjectMethodParameters || false
-  let isObjectMethodTypeParameters =
-    lineState.isObjectMethodTypeParameters || false
+  let isObjectMethodTypeParameters = lineState.isObjectMethodTypeParameters || false
   let objectMethodTypeObjectDepth = lineState.objectMethodTypeObjectDepth || 0
-  let hasArrowFunctionParameterDefaultValue =
-    lineState.hasArrowFunctionParameterDefaultValue || false
-  let arrowFunctionParameterObjectDepth =
-    lineState.arrowFunctionParameterObjectDepth || 0
-  let destructuredFunctionTypeParameterDepth =
-    lineState.destructuredFunctionTypeParameterDepth || 0
-  let hasDestructuredFunctionTypeParameterAnnotation =
-    lineState.hasDestructuredFunctionTypeParameterAnnotation || false
-  let isArrowFunctionParameterObjectType =
-    lineState.isArrowFunctionParameterObjectType || false
+  let hasArrowFunctionParameterDefaultValue = lineState.hasArrowFunctionParameterDefaultValue || false
+  let arrowFunctionParameterObjectDepth = lineState.arrowFunctionParameterObjectDepth || 0
+  let destructuredFunctionTypeParameterDepth = lineState.destructuredFunctionTypeParameterDepth || 0
+  let hasDestructuredFunctionTypeParameterAnnotation = lineState.hasDestructuredFunctionTypeParameterAnnotation || false
+  let isArrowFunctionParameterObjectType = lineState.isArrowFunctionParameterObjectType || false
   let isArrowFunctionParameters = lineState.isArrowFunctionParameters || false
-  let isAsyncArrowFunctionParameters =
-    lineState.isAsyncArrowFunctionParameters || false
-  let isGenericArrowFunctionParameters =
-    lineState.isGenericArrowFunctionParameters || false
+  let isAsyncArrowFunctionParameters = lineState.isAsyncArrowFunctionParameters || false
+  let isGenericArrowFunctionParameters = lineState.isGenericArrowFunctionParameters || false
   let isTypeAssertion = lineState.isTypeAssertion || false
   let isMultilineArrowFunctionParameter = false
   // Grouped types are recognized only when they close on the same line.
@@ -738,12 +672,8 @@ export const tokenizeLine = (line, lineState) => {
   let typeArgumentDepth = 0
   // Tuple types opened on this line, such as `[...Args, ...Services]`.
   let tupleTypeDepth = 0
-  const isAmbientFunctionTypeDeclaration =
-    RE_AMBIENT_FUNCTION_TYPE_DECLARATION.test(line)
-  let isFunctionTypeAlias =
-    lineState.isFunctionTypeAlias ||
-    RE_FUNCTION_TYPE_ALIAS.test(line) ||
-    isAmbientFunctionTypeDeclaration
+  const isAmbientFunctionTypeDeclaration = RE_AMBIENT_FUNCTION_TYPE_DECLARATION.test(line)
+  let isFunctionTypeAlias = lineState.isFunctionTypeAlias || RE_FUNCTION_TYPE_ALIAS.test(line) || isAmbientFunctionTypeDeclaration
   let isReadonlyTupleType = lineState.isReadonlyTupleType || false
   const arrowFunctionTypeOffsets = getArrowFunctionTypeOffsets(line)
   const genericTypeArgumentOffsets = getGenericTypeArgumentOffsets(line)
@@ -796,10 +726,7 @@ export const tokenizeLine = (line, lineState) => {
         type = TokenType.Whitespace
       } else if ((next = part.match(/^[\w$:-]+/))) {
         value = next[0]
-        type =
-          jsxFrame.mode === 'attributes'
-            ? TokenType.AttributeName
-            : TokenType.VariableName
+        type = jsxFrame.mode === 'attributes' ? TokenType.AttributeName : TokenType.VariableName
         if (jsxFrame.mode === 'tag') {
           jsxFrame.mode = 'attributes'
         }
@@ -847,9 +774,7 @@ export const tokenizeLine = (line, lineState) => {
           functionParameterDepth > 0 &&
           functionParameterTypeOffsets.has(index) &&
           ((!isObjectMethodParameters && functionParameterBraceDepth === 0) ||
-            (isObjectMethodTypeParameters &&
-              (functionParameterBraceDepth === 0 ||
-                objectMethodTypeObjectDepth > 0))) &&
+            (isObjectMethodTypeParameters && (functionParameterBraceDepth === 0 || objectMethodTypeObjectDepth > 0))) &&
           (next = part.match(RE_VARIABLE_NAME))
         ) {
           token = functionParameterTypeOffsets.get(index)
@@ -862,41 +787,27 @@ export const tokenizeLine = (line, lineState) => {
         ) {
           token = objectTypePrimitiveOffsets.get(index)
           state = State.TopLevelContent
-        } else if (
-          arrowFunctionTypeOffsets.has(index) &&
-          (next = part.match(RE_VARIABLE_NAME))
-        ) {
+        } else if (arrowFunctionTypeOffsets.has(index) && (next = part.match(RE_VARIABLE_NAME))) {
           token = arrowFunctionTypeOffsets.get(index)
           state = State.TopLevelContent
-        } else if (
-          genericTypeArgumentOffsets.has(index) &&
-          (next = part.match(RE_VARIABLE_NAME))
-        ) {
+        } else if (genericTypeArgumentOffsets.has(index) && (next = part.match(RE_VARIABLE_NAME))) {
           token = genericTypeArgumentOffsets.get(index)
           state = State.TopLevelContent
         } else if (
           (next = part.match(RE_PARAMETER_NAMED_TYPE)) &&
-          (functionParameterDepth > 0 ||
-            RE_PARAMETER_NAME_PREFIX.test(line.slice(0, index)))
+          (functionParameterDepth > 0 || RE_PARAMETER_NAME_PREFIX.test(line.slice(0, index)))
         ) {
           token = TokenType.VariableName
           state = State.TopLevelContent
-        } else if (
-          objectDepth > 0 &&
-          (next = part.match(RE_OBJECT_PROPERTY_TYPE))
-        ) {
+        } else if (objectDepth > 0 && (next = part.match(RE_OBJECT_PROPERTY_TYPE))) {
           token = TokenType.VariableName
           state = State.TopLevelContent
-        } else if (
-          isUsingDeclaration(line, index) &&
-          (next = part.match(RE_USING_DECLARATION))
-        ) {
+        } else if (isUsingDeclaration(line, index) && (next = part.match(RE_USING_DECLARATION))) {
           token = TokenType.Keyword
           state = State.AfterKeywordVariableDeclaration
         } else if (
           (next = part.match(RE_KEYWORD_TYPE)) &&
-          (stack.includes(State.InsideBacktickString) ||
-            /\breturn\b.*(?:\[|\$\{|\?|\()\s*$/.test(line.slice(0, index)))
+          (stack.includes(State.InsideBacktickString) || /\breturn\b.*(?:\[|\$\{|\?|\()\s*$/.test(line.slice(0, index)))
         ) {
           token = TokenType.VariableName
           state = State.TopLevelContent
@@ -933,17 +844,13 @@ export const tokenizeLine = (line, lineState) => {
               break
             case 'as':
               token = TokenType.KeywordControl
-              isTypeAssertion =
-                RE_TYPE_ASSERTION.test(part) ||
-                RE_TYPE_ASSERTION_NEXT_LINE.test(part)
+              isTypeAssertion = RE_TYPE_ASSERTION.test(part) || RE_TYPE_ASSERTION_NEXT_LINE.test(part)
               if (RE_PRIMITIVE_TYPE_ASSERTION.test(part)) {
                 // A primitive assertion finishes before the following expression.
                 stack.push(State.TopLevelContent)
                 state = State.BeforeType
               } else {
-                state = isTypeAssertion
-                  ? State.BeforeType
-                  : State.TopLevelContent
+                state = isTypeAssertion ? State.BeforeType : State.TopLevelContent
               }
               break
             case 'break':
@@ -1085,10 +992,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_SPREAD_BEFORE_NEW))) {
           token = TokenType.Punctuation
           state = State.TopLevelContent
-        } else if (
-          stack.includes(State.InsideReturnObjectValueArray) &&
-          (next = part.match(RE_COMMA))
-        ) {
+        } else if (stack.includes(State.InsideReturnObjectValueArray) && (next = part.match(RE_COMMA))) {
           token = TokenType.Punctuation
           state = State.InsideReturnObjectValue
         } else if (
@@ -1102,14 +1006,9 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Punctuation
           stack.pop()
           state = State.InsideReturnObject
-        } else if (
-          stack.includes(State.InsideReturnObjectValueArray) &&
-          (next = part.match(RE_SQUARE_CLOSE))
-        ) {
+        } else if (stack.includes(State.InsideReturnObjectValueArray) && (next = part.match(RE_SQUARE_CLOSE))) {
           token = TokenType.Punctuation
-          const arrayIndex = stack.lastIndexOf(
-            State.InsideReturnObjectValueArray
-          )
+          const arrayIndex = stack.lastIndexOf(State.InsideReturnObjectValueArray)
           if (arrayIndex !== -1) {
             stack.splice(arrayIndex, 1)
           }
@@ -1119,17 +1018,13 @@ export const tokenizeLine = (line, lineState) => {
           state = State.TopLevelContent
           if (
             next[0] === '(' &&
-            RE_ARROW_FUNCTION_PARAMETERS_START.test(
-              line.slice(0, index + next[0].length)
-            ) &&
+            RE_ARROW_FUNCTION_PARAMETERS_START.test(line.slice(0, index + next[0].length)) &&
             /^\s*$/.test(line.slice(index + next[0].length))
           ) {
             stack.push(State.TopLevelContent)
             hasArrowFunctionParameterDefaultValue = false
             isArrowFunctionParameters = true
-            isAsyncArrowFunctionParameters = /\basync\s*$/.test(
-              line.slice(0, index)
-            )
+            isAsyncArrowFunctionParameters = /\basync\s*$/.test(line.slice(0, index))
             isGenericArrowFunctionParameters = false
             state = State.BeforeArrowFunctionParameters
           }
@@ -1177,13 +1072,8 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_ANGLE_OPEN))) {
           token = TokenType.Punctuation
           if (
-            RE_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS_START.test(
-              line.slice(0, index + next[0].length)
-            ) &&
-            ((RE_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS_END.test(part) &&
-              RE_UNAMBIGUOUS_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS.test(
-                part
-              )) ||
+            RE_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS_START.test(line.slice(0, index + next[0].length)) &&
+            ((RE_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS_END.test(part) && RE_UNAMBIGUOUS_GENERIC_ARROW_FUNCTION_TYPE_PARAMETERS.test(part)) ||
               RE_SINGLE_LINE_GENERIC_ARROW_FUNCTION.test(part))
           ) {
             stack.push(State.TopLevelContent)
@@ -1244,10 +1134,7 @@ export const tokenizeLine = (line, lineState) => {
           state = State.AfterKeywordVariableDeclaration
         } else if ((next = part.match(RE_COLON))) {
           token = TokenType.Punctuation
-          if (
-            stack.at(-1) === State.AfterTypeExpression &&
-            RE_PARENTHESIZED_FUNCTION_ARRAY_TYPE.test(part.slice(1).trimStart())
-          ) {
+          if (stack.at(-1) === State.AfterTypeExpression && RE_PARENTHESIZED_FUNCTION_ARRAY_TYPE.test(part.slice(1).trimStart())) {
             // A previous type expression cannot continue into this declaration.
             while (stack.at(-1) === State.AfterTypeExpression) {
               stack.pop()
@@ -1267,9 +1154,7 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.VariableName
           state = State.AfterKeywordVariableDeclaration
         } else if (
-          (next =
-            part.match(RE_FUNCTION_CALL_NAME) ||
-            part.match(RE_GENERIC_ARROW_FUNCTION_NAME)) &&
+          (next = part.match(RE_FUNCTION_CALL_NAME) || part.match(RE_GENERIC_ARROW_FUNCTION_NAME)) &&
           isParenthesizedFunctionDeclaration(line, index)
         ) {
           token = TokenType.FunctionName
@@ -1364,8 +1249,7 @@ export const tokenizeLine = (line, lineState) => {
               parenthesisDepth > 0 &&
               stack.at(-1) === State.AfterTypeExpression &&
               stack.at(-2) !== State.AfterTypeExpression) ||
-            (isGenericArrowFunctionParameters &&
-              stack.at(-1) === State.InsideMethodParameters)
+            (isGenericArrowFunctionParameters && stack.at(-1) === State.InsideMethodParameters)
               ? State.AfterType
               : stack.pop() || State.AfterType
         } else if ((next = part.match(RE_BUILTIN_CLASS))) {
@@ -1381,9 +1265,7 @@ export const tokenizeLine = (line, lineState) => {
               : state
           )
           token = TokenType.KeywordOperator
-          state = RE_PROPERTY_TYPE_QUERY.test(line)
-            ? State.AfterKeywordPropertyTypeOf
-            : State.AfterKeywordTypeOf
+          state = RE_PROPERTY_TYPE_QUERY.test(line) ? State.AfterKeywordPropertyTypeOf : State.AfterKeywordTypeOf
         } else if ((next = part.match(RE_KEYWORD_READONLY))) {
           token = TokenType.KeywordModifier
           state = State.BeforeType
@@ -1409,11 +1291,9 @@ export const tokenizeLine = (line, lineState) => {
           if (
             RE_PARENTHESIZED_FUNCTION_ARRAY_TYPE.test(part) ||
             RE_PARENTHESIZED_UNION_ARRAY.test(part) ||
-            (stack.at(-1) === State.InsideMethodParameters &&
-              RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS.test(part)) ||
+            (stack.at(-1) === State.InsideMethodParameters && RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS.test(part)) ||
             (RE_READONLY_PARENTHESIZED_ARRAY_START.test(line.slice(0, index)) &&
-              (RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS.test(part) ||
-                /^\(\s*$/.test(part)))
+              (RE_PARENTHESIZED_UNION_ARRAY_WITH_COMPLEX_MEMBERS.test(part) || /^\(\s*$/.test(part)))
           ) {
             // Keep the enclosing type state until the matching parenthesis.
             state = State.BeforeType
@@ -1424,8 +1304,7 @@ export const tokenizeLine = (line, lineState) => {
             state = State.BeforeType
           } else if (
             (stack.at(-1) === State.AfterParenthesizedType ||
-              (stack.at(-1) === State.InsideMethodParameters &&
-                stack.at(-2) === State.InsideTypeObject)) &&
+              (stack.at(-1) === State.InsideMethodParameters && stack.at(-2) === State.InsideTypeObject)) &&
             RE_INLINE_FUNCTION_TYPE.test(part)
           ) {
             state = State.InsideMethodParameters
@@ -1456,11 +1335,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_CURLY_OPEN))) {
           token = TokenType.Punctuation
           state = State.InsideTypeObject
-        } else if (
-          isTypeAssertion &&
-          stack.at(-1) === State.InsideTypeObject &&
-          (next = part.match(RE_CURLY_CLOSE))
-        ) {
+        } else if (isTypeAssertion && stack.at(-1) === State.InsideTypeObject && (next = part.match(RE_CURLY_CLOSE))) {
           token = TokenType.Punctuation
           stack.pop()
           state = stack.pop() || State.TopLevelContent
@@ -1487,10 +1362,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_SPREAD))) {
           token = TokenType.Punctuation
           state = State.BeforeType
-        } else if (
-          /^\.[\#\$a-zA-Z\_]/.test(part) &&
-          (next = part.match(RE_DOT))
-        ) {
+        } else if (/^\.[\#\$a-zA-Z\_]/.test(part) && (next = part.match(RE_DOT))) {
           // A qualified type query, such as `typeof tls.checkServerIdentity`.
           token = TokenType.Punctuation
           stack.push(State.AfterType)
@@ -1498,18 +1370,12 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_VERTICAL_LINE))) {
           token = TokenType.Punctuation
           state = State.BeforeType
-        } else if (
-          RE_GENERIC_FUNCTION_TYPE_ALIAS_START.test(line.slice(0, index)) &&
-          (next = part.match(RE_ANGLE_OPEN))
-        ) {
+        } else if (RE_GENERIC_FUNCTION_TYPE_ALIAS_START.test(line.slice(0, index)) && (next = part.match(RE_ANGLE_OPEN))) {
           token = TokenType.Punctuation
           isFunctionTypeAlias = true
           stack.push(state)
           state = State.InsideGeneric
-        } else if (
-          stack.at(-1) === State.InsideTypeObject &&
-          (next = part.match(RE_ANGLE_OPEN))
-        ) {
+        } else if (stack.at(-1) === State.InsideTypeObject && (next = part.match(RE_ANGLE_OPEN))) {
           // Generic function-valued object members continue like named methods.
           token = TokenType.Punctuation
           stack.push(State.AfterMethodName)
@@ -1529,10 +1395,7 @@ export const tokenizeLine = (line, lineState) => {
           state = State.AfterType
         } else if ((next = part.match(RE_SQUARE_OPEN))) {
           token = TokenType.Punctuation
-          state =
-            stack.at(-1) === State.AfterParenthesizedType
-              ? State.AfterType
-              : State.BeforeType
+          state = stack.at(-1) === State.AfterParenthesizedType ? State.AfterType : State.BeforeType
           if (state === State.BeforeType) {
             tupleTypeDepth++
           }
@@ -1554,10 +1417,7 @@ export const tokenizeLine = (line, lineState) => {
         if ((next = part.match(RE_ROUND_CLOSE))) {
           token = TokenType.Punctuation
           state = State.AfterTypeExpression
-          if (
-            isReadonlyTupleType &&
-            stack.at(-1) === State.AfterTypeExpression
-          ) {
+          if (isReadonlyTupleType && stack.at(-1) === State.AfterTypeExpression) {
             stack.pop()
             if (stack.length === 0) {
               // Resume ordinary type parsing for suffixes and the next declaration.
@@ -1573,16 +1433,10 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.KeywordModifier
           isReadonlyTupleType = /^\s*\[/.test(part.slice(next[0].length))
           state = State.InsideTypeExpression
-        } else if (
-          isReadonlyTupleType &&
-          (next = part.match(RE_TYPE_PRIMITIVE))
-        ) {
+        } else if (isReadonlyTupleType && (next = part.match(RE_TYPE_PRIMITIVE))) {
           token = TokenType.TypePrimitive
           state = State.InsideTypeExpression
-        } else if (
-          isReadonlyTupleType &&
-          (next = part.match(RE_VARIABLE_NAME))
-        ) {
+        } else if (isReadonlyTupleType && (next = part.match(RE_VARIABLE_NAME))) {
           token = TokenType.Type
           state = State.InsideTypeExpression
         } else if ((next = part.match(RE_VARIABLE_NAME))) {
@@ -1638,21 +1492,13 @@ export const tokenizeLine = (line, lineState) => {
           stack.push(state)
           token = TokenType.Punctuation
           state = State.InsideGeneric
-        } else if (
-          isAmbientFunctionTypeDeclaration &&
-          (next = part.match(RE_ROUND_OPEN))
-        ) {
+        } else if (isAmbientFunctionTypeDeclaration && (next = part.match(RE_ROUND_OPEN))) {
           // Function types can appear as generic arguments, such as
           // Record<string, (...args: any[]) => any>.
           stack.push(State.InsideGeneric)
           token = TokenType.Punctuation
           state = State.InsideMethodParameters
-        } else if (
-          RE_READONLY_MAP_TYPE_OBJECT_ARGUMENT.test(
-            line.slice(0, index) + part
-          ) &&
-          (next = part.match(RE_CURLY_OPEN))
-        ) {
+        } else if (RE_READONLY_MAP_TYPE_OBJECT_ARGUMENT.test(line.slice(0, index) + part) && (next = part.match(RE_CURLY_OPEN))) {
           stack.push(State.InsideGeneric)
           token = TokenType.Punctuation
           state = State.InsideTypeObject
@@ -1668,10 +1514,7 @@ export const tokenizeLine = (line, lineState) => {
           stack.push(state)
           token = TokenType.KeywordOperator
           state = State.AfterKeywordTypeOf
-        } else if (
-          RE_GENERIC_MEMBER_PREFIX.test(line.slice(0, index)) &&
-          (next = part.match(RE_GENERIC_MEMBER_NAME))
-        ) {
+        } else if (RE_GENERIC_MEMBER_PREFIX.test(line.slice(0, index)) && (next = part.match(RE_GENERIC_MEMBER_NAME))) {
           token = TokenType.VariableName
         } else if ((next = part.match(RE_BUILTIN_CLASS))) {
           token = TokenType.Class
@@ -1736,27 +1579,16 @@ export const tokenizeLine = (line, lineState) => {
         }
         break
       case State.AfterTypeExpression:
-        if (
-          stack.at(-1) !== State.AfterTypeExpression &&
-          (next = part.match(RE_QUESTION_MARK)) &&
-          !RE_QUESTION_MARK_COLON.test(part)
-        ) {
+        if (stack.at(-1) !== State.AfterTypeExpression && (next = part.match(RE_QUESTION_MARK)) && !RE_QUESTION_MARK_COLON.test(part)) {
           // The true branch of a multiline conditional type.
           token = TokenType.Punctuation
           stack.push(State.AfterTypeExpression)
           state = State.BeforeType
-        } else if (
-          (next = part.match(RE_AMPERSAND)) ||
-          (next = part.match(RE_VERTICAL_LINE))
-        ) {
+        } else if ((next = part.match(RE_AMPERSAND)) || (next = part.match(RE_VERTICAL_LINE))) {
           // An intersection or union after a grouped type.
           token = TokenType.Punctuation
           state = State.BeforeType
-        } else if (
-          line.slice(0, index).trim() === '' &&
-          stack.at(-1) !== State.AfterTypeExpression &&
-          (next = part.match(RE_COLON))
-        ) {
+        } else if (line.slice(0, index).trim() === '' && stack.at(-1) !== State.AfterTypeExpression && (next = part.match(RE_COLON))) {
           // The false branch of a multiline conditional type.
           token = TokenType.Punctuation
           stack.push(State.AfterTypeExpression)
@@ -1767,10 +1599,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if (isReadonlyTupleType && (next = part.match(RE_SQUARE_OPEN))) {
           token = TokenType.Punctuation
           state = State.AfterTypeExpression
-        } else if (
-          isReadonlyTupleType &&
-          (next = part.match(RE_SQUARE_CLOSE))
-        ) {
+        } else if (isReadonlyTupleType && (next = part.match(RE_SQUARE_CLOSE))) {
           token = TokenType.Punctuation
           state = State.AfterTypeExpression
         } else if (isReadonlyTupleType && (next = part.match(RE_COMMA))) {
@@ -1784,9 +1613,7 @@ export const tokenizeLine = (line, lineState) => {
           }
           if (
             stack.at(-1) === State.AfterTypeExpression &&
-            (stack.at(-2) === State.InsideTypeObject ||
-              (isGenericArrowFunctionParameters &&
-                stack.at(-2) === State.InsideMethodParameters))
+            (stack.at(-2) === State.InsideTypeObject || (isGenericArrowFunctionParameters && stack.at(-2) === State.InsideMethodParameters))
           ) {
             // Resume the enclosing parameter or property after the function type.
             stack.pop()
@@ -1801,10 +1628,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_ROUND_CLOSE))) {
           token = TokenType.Punctuation
           state = stack.pop() || State.AfterTypeExpression
-          if (
-            state === State.InsideMethodParameters &&
-            RE_FUNCTION_PARAMETER_END.test(part)
-          ) {
+          if (state === State.InsideMethodParameters && RE_FUNCTION_PARAMETER_END.test(part)) {
             // The outer parameter list has already consumed its closing parenthesis.
             state = State.AfterMethodParameters
           }
@@ -1829,10 +1653,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_LINE_COMMENT))) {
           token = TokenType.Comment
           state = State.AfterTypeExpression
-        } else if (
-          isFunctionTypeAlias &&
-          (next = part.match(RE_VARIABLE_NAME))
-        ) {
+        } else if (isFunctionTypeAlias && (next = part.match(RE_VARIABLE_NAME))) {
           token = TokenType.VariableName
           state = State.AfterVariableName
         } else if ((next = part.match(RE_ANYTHING_UNTIL_END))) {
@@ -1847,20 +1668,14 @@ export const tokenizeLine = (line, lineState) => {
         if ((next = part.match(RE_COLON))) {
           token = TokenType.Punctuation
           state = State.BeforeType
-        } else if (
-          stack.at(-1) === State.AfterTypeExpression &&
-          (next = part.match(RE_KEYWORD_EXTENDS))
-        ) {
+        } else if (stack.at(-1) === State.AfterTypeExpression && (next = part.match(RE_KEYWORD_EXTENDS))) {
           // Conditional type inside a grouped type.
           token = TokenType.KeywordOperator
           state = State.BeforeType
         } else if ((next = part.match(RE_LINE_COMMENT))) {
           token = TokenType.Comment
           state = State.AfterVariableName
-        } else if (
-          stack.at(-1) === State.AfterTypeExpression &&
-          (next = part.match(RE_ANGLE_OPEN))
-        ) {
+        } else if (stack.at(-1) === State.AfterTypeExpression && (next = part.match(RE_ANGLE_OPEN))) {
           // Type arguments inside a grouped type, such as `(IsUnknown<T> ...`.
           token = TokenType.Punctuation
           stack.push(State.AfterType)
@@ -1900,12 +1715,8 @@ export const tokenizeLine = (line, lineState) => {
         break
       case State.AfterType:
         if (
-          (RE_CURLY_CLOSE.test(part) &&
-            stack.findLast((entry) => entry !== State.AfterType) ===
-              State.InsideTypeObject) ||
-          (RE_ROUND_CLOSE.test(part) &&
-            stack.findLast((entry) => entry !== State.AfterType) ===
-              State.AfterParenthesizedType)
+          (RE_CURLY_CLOSE.test(part) && stack.findLast((entry) => entry !== State.AfterType) === State.InsideTypeObject) ||
+          (RE_ROUND_CLOSE.test(part) && stack.findLast((entry) => entry !== State.AfterType) === State.AfterParenthesizedType)
         ) {
           // Finish array and indexed-access suffixes before closing the type.
           while (stack.at(-1) === State.AfterType) {
@@ -1915,11 +1726,7 @@ export const tokenizeLine = (line, lineState) => {
         if ((next = part.match(RE_SEMICOLON))) {
           token = TokenType.Punctuation
           state = stack.pop() || State.TopLevelContent
-        } else if (
-          isTypeAssertion &&
-          stack.at(-1) === State.InsideTypeObject &&
-          RE_CURLY_CLOSE.test(part)
-        ) {
+        } else if (isTypeAssertion && stack.at(-1) === State.InsideTypeObject && RE_CURLY_CLOSE.test(part)) {
           state = stack.pop()
           continue
         } else if (isTypeAssertion && (next = part.match(RE_KEYWORD_EXTENDS))) {
@@ -1931,32 +1738,20 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_WHITESPACE))) {
           token = TokenType.Whitespace
           state = State.AfterType
-        } else if (
-          stack.at(-1) === State.InsideTypeObject &&
-          (next = part.match(RE_CURLY_CLOSE))
-        ) {
+        } else if (stack.at(-1) === State.InsideTypeObject && (next = part.match(RE_CURLY_CLOSE))) {
           token = TokenType.Punctuation
           stack.pop()
           state = State.AfterType
-        } else if (
-          stack.includes(State.AfterArrowFunctionReturnType) &&
-          (next = part.match(RE_ARROW))
-        ) {
+        } else if (stack.includes(State.AfterArrowFunctionReturnType) && (next = part.match(RE_ARROW))) {
           token = TokenType.Punctuation
-          const returnTypeIndex = stack.lastIndexOf(
-            State.AfterArrowFunctionReturnType
-          )
+          const returnTypeIndex = stack.lastIndexOf(State.AfterArrowFunctionReturnType)
           stack.length = returnTypeIndex
           state = stack.pop() || State.TopLevelContent
           hasArrowFunctionParameterDefaultValue = false
           isArrowFunctionParameters = false
           isAsyncArrowFunctionParameters = false
           isGenericArrowFunctionParameters = false
-        } else if (
-          isArrowFunctionParameters &&
-          stack.at(-1) === State.InsideMethodParameters &&
-          (next = part.match(RE_PARAMETER_DEFAULT_EQUAL))
-        ) {
+        } else if (isArrowFunctionParameters && stack.at(-1) === State.InsideMethodParameters && (next = part.match(RE_PARAMETER_DEFAULT_EQUAL))) {
           token = TokenType.Punctuation
           stack.pop()
           hasArrowFunctionParameterDefaultValue = true
@@ -1982,10 +1777,7 @@ export const tokenizeLine = (line, lineState) => {
           // Conditional types, such as `T extends string ? A : B`.
           token = TokenType.Punctuation
           state = State.BeforeType
-        } else if (
-          parenthesizedTypeDepth > 0 &&
-          (next = part.match(RE_ROUND_CLOSE))
-        ) {
+        } else if (parenthesizedTypeDepth > 0 && (next = part.match(RE_ROUND_CLOSE))) {
           token = TokenType.Punctuation
           parenthesizedTypeDepth--
           state = State.AfterType
@@ -1993,26 +1785,17 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Punctuation
           // An array parameter leaves an AfterType marker on the stack. Discard
           // it before closing the containing function parameter list.
-          if (
-            stack.at(-1) === State.AfterType &&
-            stack.at(-2) === State.InsideMethodParameters
-          ) {
+          if (stack.at(-1) === State.AfterType && stack.at(-2) === State.InsideMethodParameters) {
             stack.pop()
           }
-          if (
-            isTypeAssertion &&
-            stack.every((entry) => entry === State.AfterType)
-          ) {
+          if (isTypeAssertion && stack.every((entry) => entry === State.AfterType)) {
             stack.length = 0
             isTypeAssertion = false
             state = State.TopLevelContent
           } else if (stack.at(-1) === State.AfterParenthesizedType) {
             stack.pop()
             state = State.AfterType
-          } else if (
-            hasDestructuredFunctionTypeParameterAnnotation &&
-            stack.at(-1) === State.InsideTypeObject
-          ) {
+          } else if (hasDestructuredFunctionTypeParameterAnnotation && stack.at(-1) === State.InsideTypeObject) {
             hasDestructuredFunctionTypeParameterAnnotation = false
             state = State.AfterMethodParameters
           } else if (
@@ -2033,28 +1816,16 @@ export const tokenizeLine = (line, lineState) => {
             typeArgumentDepth > 0 ||
             tupleTypeDepth > 0 ||
             RE_COMMA_BEFORE_READONLY_PARENTHESIZED_ARRAY.test(part) ||
-            (squareBracketDepth > 0 &&
-              stack.at(-1) === State.AfterParenthesizedType)
+            (squareBracketDepth > 0 && stack.at(-1) === State.AfterParenthesizedType)
           ) {
             state = State.BeforeType
-          } else if (
-            isArrowFunctionParameters &&
-            stack.at(-1) === State.AfterTypeExpression &&
-            stack.at(-2) === State.InsideMethodParameters
-          ) {
+          } else if (isArrowFunctionParameters && stack.at(-1) === State.AfterTypeExpression && stack.at(-2) === State.InsideMethodParameters) {
             stack.pop()
             state = stack.pop() || State.TopLevelContent
-          } else if (
-            isFunctionTypeAlias &&
-            stack.at(-1) === State.AfterTypeExpression
-          ) {
+          } else if (isFunctionTypeAlias && stack.at(-1) === State.AfterTypeExpression) {
             // Keep the closing-parenthesis state while parsing the next parameter.
             state = State.InsideTypeExpression
-          } else if (
-            stack.at(-1) === State.AfterType &&
-            stack.at(-2) === State.InsideMethodParameters &&
-            /\]\s*$/.test(line.slice(0, index))
-          ) {
+          } else if (stack.at(-1) === State.AfterType && stack.at(-2) === State.InsideMethodParameters && /\]\s*$/.test(line.slice(0, index))) {
             // Discard an array suffix marker before the next parameter.
             stack.pop()
             state = stack.pop() || State.TopLevelContent
@@ -2072,20 +1843,13 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_SQUARE_OPEN))) {
           token = TokenType.Punctuation
           state = State.AfterType
-          if (
-            !isArrowFunctionParameters ||
-            (stack.at(-1) !== State.InsideMethodParameters &&
-              stack.at(-1) !== State.AfterArrowFunctionReturnType)
-          ) {
+          if (!isArrowFunctionParameters || (stack.at(-1) !== State.InsideMethodParameters && stack.at(-1) !== State.AfterArrowFunctionReturnType)) {
             stack.push(State.AfterType)
           }
         } else if ((next = part.match(RE_SQUARE_CLOSE))) {
           token = TokenType.Punctuation
           state = State.AfterType
-          if (
-            isAmbientFunctionTypeDeclaration &&
-            stack.at(-1) === State.AfterType
-          ) {
+          if (isAmbientFunctionTypeDeclaration && stack.at(-1) === State.AfterType) {
             // Close the array suffix pushed by `[`.
             stack.pop()
           }
@@ -2102,13 +1866,9 @@ export const tokenizeLine = (line, lineState) => {
             stack.at(-1) === State.AfterParenthesizedType ||
             isGenericArrowFunctionParameters ||
             (isAsyncArrowFunctionParameters &&
-              (stack.at(-1) === State.InsideMethodParameters ||
-                stack.at(-1) === State.AfterArrowFunctionReturnType)) ||
-            RE_READONLY_MAP_TYPE_OBJECT_ARGUMENT.test(
-              line.slice(0, index) + part
-            ) ||
-            (line.slice(index + part.length).trim() === '' &&
-              /\bRecord\s*<$/.test(line.slice(0, index) + part))
+              (stack.at(-1) === State.InsideMethodParameters || stack.at(-1) === State.AfterArrowFunctionReturnType)) ||
+            RE_READONLY_MAP_TYPE_OBJECT_ARGUMENT.test(line.slice(0, index) + part) ||
+            (line.slice(index + part.length).trim() === '' && /\bRecord\s*<$/.test(line.slice(0, index) + part))
               ? State.InsideGeneric
               : State.BeforeType
           if (state === State.BeforeType && hasClosingTypeArguments(part)) {
@@ -2142,21 +1902,14 @@ export const tokenizeLine = (line, lineState) => {
               stack.pop()
             }
             state = State.AfterType
-          } else if (
-            isArrowFunctionParameters &&
-            stack.at(-1) === State.AfterTypeExpression &&
-            stack.at(-2) === State.InsideMethodParameters
-          ) {
+          } else if (isArrowFunctionParameters && stack.at(-1) === State.AfterTypeExpression && stack.at(-2) === State.InsideMethodParameters) {
             state = State.AfterType
           } else if (stack.at(-1) === State.AfterParenthesizedType) {
             // Keep the enclosing parenthesized array marker while closing a
             // generic type argument inside its union.
             state = State.AfterType
           } else {
-            state =
-              stack.at(-1) === State.AfterArrowFunctionReturnType
-                ? State.AfterType
-                : stack.pop() || State.AfterType
+            state = stack.at(-1) === State.AfterArrowFunctionReturnType ? State.AfterType : stack.pop() || State.AfterType
           }
         } else if ((next = part.match(RE_CURLY_OPEN))) {
           token = TokenType.Punctuation
@@ -2170,10 +1923,7 @@ export const tokenizeLine = (line, lineState) => {
           stack.push(state)
           token = TokenType.Punctuation
           state = State.InsideBacktickString
-        } else if (
-          (isTypeAssertion || squareBracketDepth > 0) &&
-          (next = part.match(RE_QUOTE_DOUBLE))
-        ) {
+        } else if ((isTypeAssertion || squareBracketDepth > 0) && (next = part.match(RE_QUOTE_DOUBLE))) {
           stack.push(state)
           token = TokenType.Punctuation
           state = State.InsideDoubleQuoteString
@@ -2206,15 +1956,11 @@ export const tokenizeLine = (line, lineState) => {
         } else if (
           // A type query can continue with conditional branches on later lines.
           stack.at(-1) === State.BeforeType &&
-          ((next = part.match(RE_QUESTION_MARK)) ||
-            (next = part.match(RE_COLON)))
+          ((next = part.match(RE_QUESTION_MARK)) || (next = part.match(RE_COLON)))
         ) {
           token = TokenType.Punctuation
           state = State.BeforeType
-        } else if (
-          isUsingDeclaration(line, index) &&
-          (next = part.match(RE_USING_DECLARATION))
-        ) {
+        } else if (isUsingDeclaration(line, index) && (next = part.match(RE_USING_DECLARATION))) {
           token = TokenType.Keyword
           state = State.AfterKeywordVariableDeclaration
         } else if ((next = part.match(RE_KEYWORD))) {
@@ -2240,17 +1986,13 @@ export const tokenizeLine = (line, lineState) => {
               break
             case 'as':
               token = TokenType.KeywordControl
-              isTypeAssertion =
-                RE_TYPE_ASSERTION.test(part) ||
-                RE_TYPE_ASSERTION_NEXT_LINE.test(part)
+              isTypeAssertion = RE_TYPE_ASSERTION.test(part) || RE_TYPE_ASSERTION_NEXT_LINE.test(part)
               if (RE_PRIMITIVE_TYPE_ASSERTION.test(part)) {
                 // A primitive assertion finishes before the following expression.
                 stack.push(State.TopLevelContent)
                 state = State.BeforeType
               } else {
-                state = isTypeAssertion
-                  ? State.BeforeType
-                  : State.TopLevelContent
+                state = isTypeAssertion ? State.BeforeType : State.TopLevelContent
               }
               break
             case 'break':
@@ -2378,10 +2120,7 @@ export const tokenizeLine = (line, lineState) => {
           if (stack.at(-1) === State.AfterParenthesizedType) {
             stack.pop()
             state = State.AfterType
-          } else if (
-            isGenericArrowFunctionParameters &&
-            stack.at(-1) === State.InsideMethodParameters
-          ) {
+          } else if (isGenericArrowFunctionParameters && stack.at(-1) === State.InsideMethodParameters) {
             stack.pop()
             state = State.AfterMethodParameters
           } else {
@@ -2874,10 +2613,7 @@ export const tokenizeLine = (line, lineState) => {
       case State.AfterTypeObject:
         if ((next = part.match(RE_WHITESPACE))) {
           token = TokenType.Whitespace
-        } else if (
-          (next = part.match(RE_VERTICAL_LINE)) ||
-          (next = part.match(RE_AMPERSAND))
-        ) {
+        } else if ((next = part.match(RE_VERTICAL_LINE)) || (next = part.match(RE_AMPERSAND))) {
           token = TokenType.Punctuation
           state = State.BeforeType
         } else if ((next = part.match(RE_BLOCK_COMMENT_START))) {
@@ -2886,11 +2622,7 @@ export const tokenizeLine = (line, lineState) => {
           state = State.InsideBlockComment
         } else if ((next = part.match(RE_LINE_COMMENT))) {
           token = TokenType.Comment
-        } else if (
-          lineState.state === State.AfterTypeObject &&
-          /^if\s*\(/.test(part) &&
-          stack.every((entry) => entry === State.AfterType)
-        ) {
+        } else if (lineState.state === State.AfterTypeObject && /^if\s*\(/.test(part) && stack.every((entry) => entry === State.AfterType)) {
           // A new if statement ends the type; discard any pending suffixes.
           stack = []
           isTypeAssertion = false
@@ -2904,10 +2636,7 @@ export const tokenizeLine = (line, lineState) => {
           if (isTypeAssertion) {
             isTypeAssertion = false
           }
-          state =
-            stack.at(-1) === State.AfterParenthesizedType
-              ? State.AfterType
-              : stack.pop() || State.TopLevelContent
+          state = stack.at(-1) === State.AfterParenthesizedType ? State.AfterType : stack.pop() || State.TopLevelContent
           continue
         }
         break
@@ -2931,11 +2660,7 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Function
           state = State.AfterMethodName
           stack.push(State.InsideTypeObject)
-        } else if (
-          !isPropertyParenthesizedType(part) &&
-          ((next = part.match(RE_METHOD_NAME)) ||
-            (next = part.match(RE_OPTIONAL_CALLBACK_NAME)))
-        ) {
+        } else if (!isPropertyParenthesizedType(part) && ((next = part.match(RE_METHOD_NAME)) || (next = part.match(RE_OPTIONAL_CALLBACK_NAME)))) {
           token = TokenType.Function
           state = State.AfterMethodName
           stack.push(State.InsideTypeObject)
@@ -3034,10 +2759,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_ROUND_CLOSE))) {
           token = TokenType.Punctuation
           state = State.AfterMethodParameters
-        } else if (
-          stack.includes(State.InsideTypeObject) &&
-          (next = part.match(RE_CURLY_OPEN))
-        ) {
+        } else if (stack.includes(State.InsideTypeObject) && (next = part.match(RE_CURLY_OPEN))) {
           token = TokenType.Punctuation
           destructuredFunctionTypeParameterDepth++
           state = State.InsideMethodParameters
@@ -3046,31 +2768,20 @@ export const tokenizeLine = (line, lineState) => {
           if (destructuredFunctionTypeParameterDepth > 0) {
             destructuredFunctionTypeParameterDepth--
             state = State.InsideMethodParameters
-          } else if (
-            isAsyncArrowFunctionParameters &&
-            arrowFunctionParameterObjectDepth > 0
-          ) {
+          } else if (isAsyncArrowFunctionParameters && arrowFunctionParameterObjectDepth > 0) {
             arrowFunctionParameterObjectDepth--
-            isArrowFunctionParameterObjectType =
-              arrowFunctionParameterObjectDepth === 0
+            isArrowFunctionParameterObjectType = arrowFunctionParameterObjectDepth === 0
             state = State.InsideMethodParameters
           } else {
             state = stack.pop() || State.TopLevelContent
           }
-        } else if (
-          isAsyncArrowFunctionParameters &&
-          RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER.test(part) &&
-          (next = part.match(RE_CURLY_OPEN))
-        ) {
+        } else if (isAsyncArrowFunctionParameters && RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER.test(part) && (next = part.match(RE_CURLY_OPEN))) {
           token = TokenType.Punctuation
           arrowFunctionParameterObjectDepth++
           state = State.InsideMethodParameters
         } else if ((next = part.match(RE_COLON))) {
           token = TokenType.Punctuation
-          if (
-            isAsyncArrowFunctionParameters &&
-            isArrowFunctionParameterObjectType
-          ) {
+          if (isAsyncArrowFunctionParameters && isArrowFunctionParameterObjectType) {
             stack.push(State.InsideMethodParameters)
             isArrowFunctionParameterObjectType = false
           }
@@ -3105,10 +2816,7 @@ export const tokenizeLine = (line, lineState) => {
           stack.push(state)
           token = TokenType.Comment
           state = State.InsideLineComment
-        } else if (
-          isArrowFunctionParameters &&
-          (next = part.match(RE_PARAMETER_DEFAULT_EQUAL))
-        ) {
+        } else if (isArrowFunctionParameters && (next = part.match(RE_PARAMETER_DEFAULT_EQUAL))) {
           token = TokenType.Punctuation
           hasArrowFunctionParameterDefaultValue = true
           state = State.InsideMethodParameterDefaultValue
@@ -3136,10 +2844,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_ROUND_CLOSE))) {
           token = TokenType.Punctuation
           state = State.AfterMethodParameters
-        } else if (
-          isAsyncArrowFunctionParameters &&
-          RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER.test(part)
-        ) {
+        } else if (isAsyncArrowFunctionParameters && RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER.test(part)) {
           state = State.InsideMethodParameters
           continue
         } else {
@@ -3169,15 +2874,10 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_COMMA))) {
           token = TokenType.Punctuation
           state = State.InsideMethodParameters
-        } else if (
-          isAsyncArrowFunctionParameters &&
-          arrowFunctionParameterObjectDepth > 0 &&
-          (next = part.match(RE_CURLY_CLOSE))
-        ) {
+        } else if (isAsyncArrowFunctionParameters && arrowFunctionParameterObjectDepth > 0 && (next = part.match(RE_CURLY_CLOSE))) {
           token = TokenType.Punctuation
           arrowFunctionParameterObjectDepth--
-          isArrowFunctionParameterObjectType =
-            arrowFunctionParameterObjectDepth === 0
+          isArrowFunctionParameterObjectType = arrowFunctionParameterObjectDepth === 0
           state = State.InsideMethodParameters
         } else if ((next = part.match(RE_ROUND_CLOSE))) {
           token = TokenType.Punctuation
@@ -3206,44 +2906,24 @@ export const tokenizeLine = (line, lineState) => {
         }
         break
       case State.InsideMethodParametersAfterVariableName:
-        if (
-          (destructuredFunctionTypeParameterDepth > 0 ||
-            arrowFunctionParameterObjectDepth > 0) &&
-          (next = part.match(RE_WHITESPACE))
-        ) {
+        if ((destructuredFunctionTypeParameterDepth > 0 || arrowFunctionParameterObjectDepth > 0) && (next = part.match(RE_WHITESPACE))) {
           token = TokenType.Whitespace
           state = State.InsideMethodParametersAfterVariableName
-        } else if (
-          destructuredFunctionTypeParameterDepth > 0 &&
-          (next = part.match(RE_COMMA))
-        ) {
+        } else if (destructuredFunctionTypeParameterDepth > 0 && (next = part.match(RE_COMMA))) {
           token = TokenType.Punctuation
           state = State.InsideMethodParameters
-        } else if (
-          destructuredFunctionTypeParameterDepth > 0 &&
-          (next = part.match(RE_CURLY_CLOSE))
-        ) {
+        } else if (destructuredFunctionTypeParameterDepth > 0 && (next = part.match(RE_CURLY_CLOSE))) {
           token = TokenType.Punctuation
           destructuredFunctionTypeParameterDepth--
-          hasDestructuredFunctionTypeParameterAnnotation =
-            destructuredFunctionTypeParameterDepth === 0
+          hasDestructuredFunctionTypeParameterAnnotation = destructuredFunctionTypeParameterDepth === 0
           state = State.InsideMethodParameters
-        } else if (
-          isAsyncArrowFunctionParameters &&
-          arrowFunctionParameterObjectDepth > 0 &&
-          (next = part.match(RE_COMMA))
-        ) {
+        } else if (isAsyncArrowFunctionParameters && arrowFunctionParameterObjectDepth > 0 && (next = part.match(RE_COMMA))) {
           token = TokenType.Punctuation
           state = State.InsideMethodParameters
-        } else if (
-          isAsyncArrowFunctionParameters &&
-          arrowFunctionParameterObjectDepth > 0 &&
-          (next = part.match(RE_CURLY_CLOSE))
-        ) {
+        } else if (isAsyncArrowFunctionParameters && arrowFunctionParameterObjectDepth > 0 && (next = part.match(RE_CURLY_CLOSE))) {
           token = TokenType.Punctuation
           arrowFunctionParameterObjectDepth--
-          isArrowFunctionParameterObjectType =
-            arrowFunctionParameterObjectDepth === 0
+          isArrowFunctionParameterObjectType = arrowFunctionParameterObjectDepth === 0
           state = State.InsideMethodParameters
         } else if ((next = part.match(RE_COLON))) {
           token = TokenType.Punctuation
@@ -3253,16 +2933,10 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Punctuation
           state = State.BeforeType
           stack.push(State.InsideMethodParameters)
-        } else if (
-          isArrowFunctionParameters &&
-          (next = part.match(RE_PARAMETER_DEFAULT_WHITESPACE))
-        ) {
+        } else if (isArrowFunctionParameters && (next = part.match(RE_PARAMETER_DEFAULT_WHITESPACE))) {
           token = TokenType.Whitespace
           state = State.InsideMethodParametersAfterVariableName
-        } else if (
-          isArrowFunctionParameters &&
-          (next = part.match(RE_PARAMETER_DEFAULT_EQUAL))
-        ) {
+        } else if (isArrowFunctionParameters && (next = part.match(RE_PARAMETER_DEFAULT_EQUAL))) {
           token = TokenType.Punctuation
           hasArrowFunctionParameterDefaultValue = true
           state = State.InsideMethodParameterDefaultValue
@@ -3286,12 +2960,7 @@ export const tokenizeLine = (line, lineState) => {
       case State.AfterMethodParameters:
         if ((next = part.match(RE_COLON))) {
           token = TokenType.Punctuation
-          if (
-            (hasArrowFunctionParameterDefaultValue ||
-              isGenericArrowFunctionParameters ||
-              isAsyncArrowFunctionParameters) &&
-            part.includes('=>')
-          ) {
+          if ((hasArrowFunctionParameterDefaultValue || isGenericArrowFunctionParameters || isAsyncArrowFunctionParameters) && part.includes('=>')) {
             stack.push(State.AfterArrowFunctionReturnType)
           }
           state = State.BeforeType
@@ -3305,10 +2974,7 @@ export const tokenizeLine = (line, lineState) => {
           } else if (/^\s*\{/.test(part.slice(next[0].length))) {
             // A block-bodied arrow function has no return type to parse.
             state = stack.pop() || State.TopLevelContent
-          } else if (
-            hasArrowFunctionParameterDefaultValue ||
-            isGenericArrowFunctionParameters
-          ) {
+          } else if (hasArrowFunctionParameterDefaultValue || isGenericArrowFunctionParameters) {
             hasArrowFunctionParameterDefaultValue = false
             isArrowFunctionParameters = false
             isAsyncArrowFunctionParameters = false
@@ -3347,9 +3013,7 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.VariableName
           // The parentheses around a spread do not enclose this property's value.
           state =
-            (parenthesisDepth === 0 ||
-              (state === State.AfterReturnObjectValuePropertyDot &&
-                stack.at(-2) === State.InsideReturnObject)) &&
+            (parenthesisDepth === 0 || (state === State.AfterReturnObjectValuePropertyDot && stack.at(-2) === State.InsideReturnObject)) &&
             stack.at(-1) === State.InsideReturnObjectValue
               ? stack.pop()
               : State.TopLevelContent
@@ -3411,10 +3075,7 @@ export const tokenizeLine = (line, lineState) => {
           token = TokenType.Embedded
           state = State.InsideEmbeddedBacktickString
           embeddedLanguageEnd = index + next[0].length
-        } else if (
-          (next = part.match(RE_ESCAPE)) ||
-          (next = part.match(RE_DOLLAR))
-        ) {
+        } else if ((next = part.match(RE_ESCAPE)) || (next = part.match(RE_DOLLAR))) {
           // Interpolations such as `${nonce}` stay part of the embedded text.
           token = TokenType.Embedded
           state = State.InsideEmbeddedBacktickString
@@ -3606,10 +3267,7 @@ export const tokenizeLine = (line, lineState) => {
       case State.AfterFunctionName:
         if ((next = part.match(RE_WHITESPACE))) {
           token = TokenType.Whitespace
-        } else if (
-          /^<\s*const\b/.test(part) &&
-          (next = part.match(RE_ANGLE_OPEN))
-        ) {
+        } else if (/^<\s*const\b/.test(part) && (next = part.match(RE_ANGLE_OPEN))) {
           // Const type parameters are not variable declarations.
           token = TokenType.Punctuation
           stack.push(State.AfterFunctionName)
@@ -3649,10 +3307,7 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_KEYWORD_NEW))) {
           token = TokenType.KeywordNew
           state = State.AfterKeywordNew
-        } else if (
-          line.slice(0, index).trim() === '' &&
-          (next = part.match(RE_KEYWORD_VARIABLE_DECLARATION))
-        ) {
+        } else if (line.slice(0, index).trim() === '' && (next = part.match(RE_KEYWORD_VARIABLE_DECLARATION))) {
           state = State.TopLevelContent
           continue
         } else if ((next = part.match(RE_VARIABLE_NAME))) {
@@ -3709,19 +3364,13 @@ export const tokenizeLine = (line, lineState) => {
           state = State.AfterKeywordTypeOf
         } else if ((next = part.match(RE_KEYWORD_IMPORT))) {
           const returnState = stack.pop()
-          stack.push(
-            returnState === State.BeforeType ? State.AfterType : returnState
-          )
+          stack.push(returnState === State.BeforeType ? State.AfterType : returnState)
           token = TokenType.KeywordImport
           state = State.InsideTypeImport
         } else if ((next = part.match(RE_VARIABLE_NAME))) {
           const returnState = stack.pop()
           token = TokenType.VariableName
-          if (
-            isArrowFunctionParameters &&
-            returnState === State.BeforeType &&
-            stack.at(-1) === State.InsideMethodParameters
-          ) {
+          if (isArrowFunctionParameters && returnState === State.BeforeType && stack.at(-1) === State.InsideMethodParameters) {
             stack.pop()
             state = State.InsideMethodParameters
           } else {
@@ -3961,9 +3610,7 @@ export const tokenizeLine = (line, lineState) => {
           stack.push(state)
           token = TokenType.Comment
           state = State.InsideBlockComment
-        } else if (
-          (next = part.match(RE_AMPERSAND) || part.match(RE_EXCLAMATION_MARK))
-        ) {
+        } else if ((next = part.match(RE_AMPERSAND) || part.match(RE_EXCLAMATION_MARK))) {
           token = TokenType.Punctuation
           state = State.InsideReturnObject
         } else if ((next = part.match(RE_QUESTION_MARK))) {
@@ -4066,9 +3713,7 @@ export const tokenizeLine = (line, lineState) => {
           state = State.InsideReturnObjectValue
         } else if ((next = part.match(RE_COMMA))) {
           token = TokenType.Punctuation
-          state = stack.includes(State.InsideReturnObjectValueArray)
-            ? State.InsideReturnObjectValue
-            : State.InsideReturnObject
+          state = stack.includes(State.InsideReturnObjectValueArray) ? State.InsideReturnObjectValue : State.InsideReturnObject
         } else if ((next = part.match(RE_DOT))) {
           stack.push(State.InsideReturnObjectValue)
           token = TokenType.Punctuation
@@ -4086,21 +3731,13 @@ export const tokenizeLine = (line, lineState) => {
         } else if ((next = part.match(RE_CURLY_CLOSE))) {
           token = TokenType.Punctuation
           state = stack.pop() || State.TopLevelContent
-        } else if (
-          !/<\s*$/.test(line.slice(0, index)) &&
-          (next = part.match(RE_SQUARE_OPEN))
-        ) {
+        } else if (!/<\s*$/.test(line.slice(0, index)) && (next = part.match(RE_SQUARE_OPEN))) {
           token = TokenType.Punctuation
           stack.push(State.InsideReturnObjectValueArray)
           state = State.InsideReturnObjectValue
-        } else if (
-          stack.includes(State.InsideReturnObjectValueArray) &&
-          (next = part.match(RE_SQUARE_CLOSE))
-        ) {
+        } else if (stack.includes(State.InsideReturnObjectValueArray) && (next = part.match(RE_SQUARE_CLOSE))) {
           token = TokenType.Punctuation
-          const arrayIndex = stack.lastIndexOf(
-            State.InsideReturnObjectValueArray
-          )
+          const arrayIndex = stack.lastIndexOf(State.InsideReturnObjectValueArray)
           if (arrayIndex !== -1) {
             stack.splice(arrayIndex, 1)
           }
@@ -4143,10 +3780,7 @@ export const tokenizeLine = (line, lineState) => {
       default:
         // Marker states can surface after a stack pop. Resume at the closest
         // regular state instead of failing for the rest of the file.
-        if (
-          state === State.AfterParenthesizedType ||
-          state === State.TypeArgumentsMarker
-        ) {
+        if (state === State.AfterParenthesizedType || state === State.TypeArgumentsMarker) {
           state = State.AfterType
         } else if (state === State.InsideReturnObjectValueArray) {
           state = State.InsideReturnObjectValue
@@ -4164,15 +3798,10 @@ export const tokenizeLine = (line, lineState) => {
         state === State.InsideObject ||
         state === State.InsideReturnObject ||
         (state === State.TopLevelContent && canStartObjectElement) ||
-        (parenthesisDepth > 0 &&
-          RE_OBJECT_ARGUMENT_START.test(line.slice(0, index))))
+        (parenthesisDepth > 0 && RE_OBJECT_ARGUMENT_START.test(line.slice(0, index))))
     ) {
       objectDepth++
-    } else if (
-      token === TokenType.Punctuation &&
-      next[0] === '}' &&
-      objectDepth > 0
-    ) {
+    } else if (token === TokenType.Punctuation && next[0] === '}' && objectDepth > 0) {
       objectDepth--
     }
     if (functionParameterDepth > 0 && token === TokenType.Punctuation) {
@@ -4183,10 +3812,7 @@ export const tokenizeLine = (line, lineState) => {
           objectMethodTypeObjectDepth++
         }
       } else if (next[0] === '}') {
-        functionParameterBraceDepth = Math.max(
-          0,
-          functionParameterBraceDepth - 1
-        )
+        functionParameterBraceDepth = Math.max(0, functionParameterBraceDepth - 1)
         if (objectMethodTypeObjectDepth > 0) {
           objectMethodTypeObjectDepth--
         }
@@ -4225,8 +3851,7 @@ export const tokenizeLine = (line, lineState) => {
         squareBracketDepth = Math.max(0, squareBracketDepth - 1)
       }
       // The opening brace of an array element can be on a later line.
-      canStartObjectElement =
-        squareBracketDepth > 0 && (next[0] === '[' || next[0] === ',')
+      canStartObjectElement = squareBracketDepth > 0 && (next[0] === '[' || next[0] === ',')
     } else if (token !== TokenType.Whitespace && token !== TokenType.Comment) {
       canStartObjectElement = false
     }
@@ -4234,26 +3859,18 @@ export const tokenizeLine = (line, lineState) => {
     index += tokenLength
     tokens.push(token, tokenLength)
   }
-  if (
-    state === State.InsideSingleQuoteString &&
-    !/(?:^|[^\\])(?:\\\\)*\\$/.test(line)
-  ) {
+  if (state === State.InsideSingleQuoteString && !/(?:^|[^\\])(?:\\\\)*\\$/.test(line)) {
     // An ordinary string ends at a newline unless the newline is escaped.
     // Recover as if its closing quote had been present on this line.
     state = stack.pop() || State.TopLevelContent
   }
-  if (
-    state === State.AfterKeywordVariableDeclaration &&
-    RE_BINDING_PATTERN_END.test(line)
-  ) {
+  if (state === State.AfterKeywordVariableDeclaration && RE_BINDING_PATTERN_END.test(line)) {
     state = State.TopLevelContent
   } else if (state === State.AfterType) {
     const insideClassIndex = stack.lastIndexOf(State.InsideClass)
     const insideTypeObjectIndex = stack.lastIndexOf(State.InsideTypeObject)
     const containerIndex = Math.max(insideClassIndex, insideTypeObjectIndex)
-    const parenthesizedTypeIndex = stack.lastIndexOf(
-      State.AfterParenthesizedType
-    )
+    const parenthesizedTypeIndex = stack.lastIndexOf(State.AfterParenthesizedType)
     if (containerIndex > parenthesizedTypeIndex) {
       state = stack[containerIndex]
       stack.length = containerIndex

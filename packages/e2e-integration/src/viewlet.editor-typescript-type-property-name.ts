@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-type-property-name'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/properties.ts`
   await FileSystem.writeFile(
@@ -25,17 +18,9 @@ type Alias = string
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(Locator('.Token.VariableName', { hasText: 'type' })).toHaveText(
-    'type'
-  )
-  await expect(
-    Locator('.Token.VariableName', { hasText: 'VirtualDomElements' })
-  ).toHaveText('VirtualDomElements')
-  await expect(Locator('.Token.VariableName', { hasText: 'Div' })).toHaveText(
-    'Div'
-  )
-  await expect(Locator('.Token.Keyword', { hasText: 'type' })).toHaveText(
-    'type'
-  )
+  await expect(Locator('.Token.VariableName', { hasText: 'type' })).toHaveText('type')
+  await expect(Locator('.Token.VariableName', { hasText: 'VirtualDomElements' })).toHaveText('VirtualDomElements')
+  await expect(Locator('.Token.VariableName', { hasText: 'Div' })).toHaveText('Div')
+  await expect(Locator('.Token.Keyword', { hasText: 'type' })).toHaveText('type')
   await expect(Locator('.Token.Type', { hasText: 'Alias' })).toHaveText('Alias')
 }

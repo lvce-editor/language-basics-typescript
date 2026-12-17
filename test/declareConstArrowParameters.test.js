@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 const getNamedTokens = (line) => {
   const { tokens } = tokenizeLine(line, structuredClone(initialLineState))
@@ -12,19 +8,14 @@ const getNamedTokens = (line) => {
   let position = 0
   for (let index = 0; index < tokens.length; index += 2) {
     const length = tokens[index + 1]
-    named.push([
-      line.slice(position, position + length),
-      TokenMap[tokens[index]],
-    ])
+    named.push([line.slice(position, position + length), TokenMap[tokens[index]]])
     position += length
   }
   return named
 }
 
 test('highlights ambient arrow parameter types after a primitive parameter', () => {
-  const named = getNamedTokens(
-    'export declare const f: (a?: string, b: string, c?: Readonly<S>) => X;'
-  )
+  const named = getNamedTokens('export declare const f: (a?: string, b: string, c?: Readonly<S>) => X;')
   const typeOf = (text) => named.find(([value]) => value === text)?.[1]
   assert.equal(typeOf('string'), 'TypePrimitive')
   assert.equal(typeOf('Readonly'), 'Type')

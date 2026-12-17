@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-readonly-tuple-array-alias'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/Cache.ts`
   await FileSystem.writeFile(
@@ -20,7 +13,5 @@ type CacheRequest = string | Readonly<URL> | Readonly<Request>
   await Workspace.setUri(tmpDir)
   await Main.openUri(filePath)
 
-  await expect(Locator('.Token.Type', { hasText: 'CacheRequest' })).toHaveText(
-    'CacheRequest'
-  )
+  await expect(Locator('.Token.Type', { hasText: 'CacheRequest' })).toHaveText('CacheRequest')
 }

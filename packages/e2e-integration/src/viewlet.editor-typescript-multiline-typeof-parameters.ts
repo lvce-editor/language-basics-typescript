@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-multiline-typeof-parameters'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/worker-row.ts`
   const source = `const getWorkerRow = (
@@ -34,18 +27,10 @@ const nextValue = 123
   await Main.openUri(filePath)
 
   await expect(Locator('.Token.Text')).toHaveCount(0)
-  await expect(
-    Locator('.Token.KeywordOperator', { hasText: 'typeof' })
-  ).toHaveText('typeof')
-  await expect(
-    Locator('.Token.KeywordModifier', { hasText: 'readonly' })
-  ).toHaveText('readonly')
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'boolean' })
-  ).toHaveCount(3)
-  await expect(
-    Locator('.Token.Type', { hasText: 'VirtualDomNode' })
-  ).toHaveCount(2)
+  await expect(Locator('.Token.KeywordOperator', { hasText: 'typeof' })).toHaveText('typeof')
+  await expect(Locator('.Token.KeywordModifier', { hasText: 'readonly' })).toHaveText('readonly')
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'boolean' })).toHaveCount(3)
+  await expect(Locator('.Token.Type', { hasText: 'VirtualDomNode' })).toHaveCount(2)
   await expect(Locator('.Token.KeywordReturn')).toHaveCount(1)
   await expect(Locator('.Token.String')).toHaveCount(4)
   await expect(Locator('.Token.Numeric', { hasText: '123' })).toHaveText('123')

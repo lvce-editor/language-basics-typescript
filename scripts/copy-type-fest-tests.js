@@ -10,15 +10,7 @@ const REPO = 'https://github.com/sindresorhus/type-fest'
 const COMMIT = '3d473d1f8b0ec5820e1f3aaf7965b68784423778'
 
 const getTestName = (line) => {
-  return (
-    'type-fest-' +
-    line
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replace('.d.ts', '')
-  )
+  return 'type-fest-' + line.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replace('.d.ts', '')
 }
 
 const getAllTests = async (folder) => {

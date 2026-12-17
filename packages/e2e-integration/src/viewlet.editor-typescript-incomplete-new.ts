@@ -1,14 +1,6 @@
 export const name = 'viewlet.editor-typescript-incomplete-new'
 
-export const test = async ({
-  Editor,
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ Editor, expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/incomplete-new.ts`
   const source = `function create() {
@@ -30,12 +22,8 @@ export const test = async ({
   await expect(Locator('.Token.KeywordNew')).toHaveCount(2)
   await expect(Locator('.Token.Comment')).toHaveCount(1)
   await expect(Locator('.Token.Keyword', { hasText: 'const' })).toHaveCount(3)
-  await expect(
-    Locator('.Token.VariableName', { hasText: 'later' })
-  ).toHaveCount(2)
-  await expect(Locator('.Token.Class', { hasText: 'Float32Array' })).toHaveText(
-    'Float32Array'
-  )
+  await expect(Locator('.Token.VariableName', { hasText: 'later' })).toHaveCount(2)
+  await expect(Locator('.Token.Class', { hasText: 'Float32Array' })).toHaveText('Float32Array')
   await expect(Locator('.Token.Numeric', { hasText: '1' })).toHaveText('1')
   await expect(Locator('.Token.Text')).toHaveCount(0)
 }

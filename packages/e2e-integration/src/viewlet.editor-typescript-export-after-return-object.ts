@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-export-after-return-object'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/dropped-items.ts`
   await FileSystem.writeFile(
@@ -41,7 +34,5 @@ export const getDroppedItems = async (id: number, isElectron: boolean): Promise<
   await Main.openUri(filePath)
 
   await expect(Locator('.Token.KeywordImport')).toHaveText('export')
-  await expect(Locator('.Token.KeywordImport ~ .Token.Keyword')).toHaveText(
-    'const'
-  )
+  await expect(Locator('.Token.KeywordImport ~ .Token.Keyword')).toHaveText('const')
 }

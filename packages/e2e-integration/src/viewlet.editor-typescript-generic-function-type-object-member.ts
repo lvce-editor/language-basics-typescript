@@ -1,15 +1,6 @@
-export const name =
-  'viewlet.editor-typescript-generic-function-type-object-member'
+export const name = 'viewlet.editor-typescript-generic-function-type-object-member'
 
-export const test = async ({
-  Editor,
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ Editor, expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/helpers.ts`
   const source = `type RpcClient = {
@@ -35,19 +26,11 @@ export const createRpc = async (url = new URL('.tmp/cacheWorkerMain.js', import.
   await Main.openUri(filePath)
 
   await expect(Locator('.Token.Text')).toHaveCount(0)
-  await expect(
-    Locator('.Token.VariableName', { hasText: 'command' })
-  ).toHaveText('command')
-  await expect(
-    Locator('.Token.KeywordModifier', { hasText: 'readonly' })
-  ).toHaveText('readonly')
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'unknown' })
-  ).toHaveCount(4)
+  await expect(Locator('.Token.VariableName', { hasText: 'command' })).toHaveText('command')
+  await expect(Locator('.Token.KeywordModifier', { hasText: 'readonly' })).toHaveText('readonly')
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'unknown' })).toHaveCount(4)
   await expect(Locator('.Token.Class', { hasText: 'Promise' })).toHaveCount(3)
-  await expect(Locator('.Token.KeywordControl', { hasText: 'if' })).toHaveText(
-    'if'
-  )
+  await expect(Locator('.Token.KeywordControl', { hasText: 'if' })).toHaveText('if')
   await expect(Locator('.Token.Punctuation', { hasText: '[' })).toHaveCount(1)
 
   const genericLine = source.split('\n', 2)[1]
@@ -57,7 +40,5 @@ export const createRpc = async (url = new URL('.tmp/cacheWorkerMain.js', import.
 
   await expect(Locator('.Token.Text')).toHaveCount(0)
   await expect(Locator('.Token.Punctuation', { hasText: '[' })).toHaveCount(2)
-  await expect(Locator('.Token.KeywordControl', { hasText: 'if' })).toHaveText(
-    'if'
-  )
+  await expect(Locator('.Token.KeywordControl', { hasText: 'if' })).toHaveText('if')
 }

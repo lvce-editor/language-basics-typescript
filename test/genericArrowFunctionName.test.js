@@ -1,10 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import {
-  initialLineState,
-  TokenMap,
-  tokenizeLine,
-} from '../src/tokenizeTypeScript.js'
+import { initialLineState, TokenMap, tokenizeLine } from '../src/tokenizeTypeScript.js'
 
 const tokenize = (source) => {
   let state = structuredClone(initialLineState)
@@ -24,28 +20,15 @@ const tokenize = (source) => {
 }
 
 test('highlights names of generic arrow functions without type assertions', () => {
-  const tokens =
-    tokenize(`export const remove = <T>(array: readonly T[], index: number, deleteCount: number): readonly T[] => {
+  const tokens = tokenize(`export const remove = <T>(array: readonly T[], index: number, deleteCount: number): readonly T[] => {
   return array.toSpliced(index, deleteCount)
 }
 const asyncRemove = async <T>(array: readonly T[]) => array
 const asserted = <ReadonlyArray<string>>(strings)
 const ordinary = 1`)
 
-  assert.ok(
-    tokens.some(([type, text]) => type === 'Function' && text === 'remove')
-  )
-  assert.ok(
-    tokens.some(([type, text]) => type === 'Function' && text === 'asyncRemove')
-  )
-  assert.ok(
-    tokens.some(
-      ([type, text]) => type === 'VariableName' && text === 'asserted'
-    )
-  )
-  assert.ok(
-    tokens.some(
-      ([type, text]) => type === 'VariableName' && text === 'ordinary'
-    )
-  )
+  assert.ok(tokens.some(([type, text]) => type === 'Function' && text === 'remove'))
+  assert.ok(tokens.some(([type, text]) => type === 'Function' && text === 'asyncRemove'))
+  assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'asserted'))
+  assert.ok(tokens.some(([type, text]) => type === 'VariableName' && text === 'ordinary'))
 })

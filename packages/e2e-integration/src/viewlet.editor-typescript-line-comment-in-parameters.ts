@@ -1,13 +1,6 @@
 export const name = 'viewlet.editor-typescript-line-comment-in-parameters'
 
-export const test = async ({
-  expect,
-  FileSystem,
-  Locator,
-  Main,
-  Settings,
-  Workspace,
-}): Promise<void> => {
+export const test = async ({ expect, FileSystem, Locator, Main, Settings, Workspace }): Promise<void> => {
   const tmpDir = await FileSystem.getTmpDir()
   const filePath = `${tmpDir}/line-comment-parameters.ts`
   const source = `const writeFile = async (
@@ -33,12 +26,8 @@ const nextValue = 123
 
   await expect(Locator('.Token.Text')).toHaveCount(0)
   await expect(Locator('.Token.Comment')).toHaveCount(3)
-  await expect(
-    Locator('.Token.TypePrimitive', { hasText: 'string' })
-  ).toHaveCount(3)
-  await expect(
-    Locator('.Token.Type', { hasText: 'FileSystemWriteChunkType' })
-  ).toHaveText('FileSystemWriteChunkType')
+  await expect(Locator('.Token.TypePrimitive', { hasText: 'string' })).toHaveCount(3)
+  await expect(Locator('.Token.Type', { hasText: 'FileSystemWriteChunkType' })).toHaveText('FileSystemWriteChunkType')
   await expect(Locator('.Token.KeywordReturn')).toHaveCount(2)
   await expect(Locator('.Token.Class', { hasText: 'Promise' })).toHaveCount(2)
   await expect(Locator('.Token.Numeric', { hasText: '123' })).toHaveText('123')

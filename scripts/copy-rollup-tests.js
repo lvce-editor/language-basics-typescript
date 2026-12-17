@@ -11,15 +11,7 @@ const COMMIT = 'b4cb7cccf1e770de72d49ffc47680172d34f963e'
 
 const getTestName = (baseName) => {
   return (
-    'rollup-' +
-    baseName
-      .toLowerCase()
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll(',', '')
-      .replaceAll('_', '-')
-      .replaceAll('-.', '-')
+    'rollup-' + baseName.toLowerCase().trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll(',', '').replaceAll('_', '-').replaceAll('-.', '-')
   )
 }
 
