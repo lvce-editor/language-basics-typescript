@@ -195,7 +195,7 @@ const RE_OBJECT_METHOD_QUOTE_SINGLE = /^'(?=(?:\\.|[^'\\])*'\s*\()/
 const RE_OBJECT_METHOD_QUOTE_DOUBLE = /^"(?=(?:\\.|[^"\\])*"\s*\()/
 const RE_STRING_SINGLE_QUOTE_CONTENT = /^[^\\']+/
 const RE_STRING_DOUBLE_QUOTE_CONTENT = /^[^\\"]+/
-const RE_NUMERIC = /^(?:-)?\d+/
+const RE_NUMERIC = /^(?:-)?(?:0(?:x|X)[0-9a-fA-F][0-9a-fA-F_]*(?:n)?\b|0(?:b|B)[01][01_]*(?:n)?\b|0(?:o|O)[0-7][0-7_]*(?:n)?\b|\d+)/
 const RE_COLON = /^\:/
 const RE_COLON_OPTIONAL = /^\??\:/
 const TYPE_PRIMITIVE_PATTERN = '(?:string|boolean|number|bigint|symbol|void|any|null|undefined|object|true|false|unknown)'
