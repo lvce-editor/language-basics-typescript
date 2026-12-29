@@ -457,7 +457,6 @@ VariableName
 Punctuation
 Whitespace
 Numeric
-Type
 Whitespace
 Punctuation
 Whitespace
