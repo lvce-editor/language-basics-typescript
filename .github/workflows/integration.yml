@@ -173,3 +173,7 @@ jobs:
         working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
         run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-catch-after-declaration-annotation
         shell: bash
+      - name: Test TypeScript number array types before default values
+        working-directory: .tmp/lvce-integration/packages/extension-host-worker-tests
+        run: npm run e2e:headless -- --test-name-prefix=viewlet.editor-typescript-number-array-default-parameter
+        shell: bash

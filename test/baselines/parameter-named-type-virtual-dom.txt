@@ -47,7 +47,7 @@ Punctuation
 VariableName
 Punctuation
 Whitespace
-VariableName
+TypePrimitive
 Punctuation
 Whitespace
 VariableName
@@ -60,7 +60,7 @@ VariableName
 Punctuation
 Punctuation
 Whitespace
-VariableName
+Type
 Whitespace
 Punctuation
 Punctuation
