@@ -428,7 +428,7 @@ const RE_COMMA_BEFORE_READONLY_PARENTHESIZED_ARRAY = /^,\s*readonly\s*\(/
 const RE_FUNCTION_PARAMETER_END = /^\)\s*=>/
 const RE_TYPED_OBJECT_ARROW_FUNCTION_PARAMETER = /^\{[^}]+\}\s*:\s*(?:[\w$]|\{)/
 const RE_FUNCTION_TYPE_ALIAS = /^\s*(?:export\s+)?type\s+\w+(?:\s*<[^>]+>)?\s*=\s*(?:<[^>]+>\s*)?\([^)]*\)\s*=>/
-const RE_AMBIENT_FUNCTION_TYPE_DECLARATION = /^\s*(?:export\s+)?declare\s+const\s+\w+\s*:\s*.*=>/
+const RE_AMBIENT_FUNCTION_TYPE_DECLARATION = /^\s*(?:export\s+)?declare\s+(?:const|let|var)\s+\w+\s*:\s*.*=>/
 const RE_GENERIC_FUNCTION_TYPE_ALIAS_START = /^\s*(?:export\s+)?type\s+\w+(?:\s*<[^>]+>)?\s*=\s*$/
 const RE_EXPORTED_ARROW_FUNCTION_WITH_NAMED_PARAMETER =
   /^\s*export\s+const\s+\w+\s*=\s*(?:async\s+)?\(\w+\s*:\s*[A-Z_\$][\w\$]*\)\s*(?::\s*[A-Z_\$][\w\$]*(?:<[^>]+>)?)?\s*=>/
