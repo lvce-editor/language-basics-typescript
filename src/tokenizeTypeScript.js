@@ -516,6 +516,11 @@ const RE_SIMPLE_ARROW_FUNCTION = new RegExp(
   `(?:export\\s+)?(?:const|let|var)\\s+${IDENTIFIER_PATTERN}\\s*=\\s*(?:async\\s+)?\\((\\s*(?:${SIMPLE_PARAMETER_PATTERN}(?:\\s*,\\s*${SIMPLE_PARAMETER_PATTERN})*\\s*,?)?\\s*)\\)\\s*(?::\\s*(?:(${SIMPLE_TYPE_PATTERN})(?=\\s*=>)|(?:asserts\\s+)?${IDENTIFIER_PATTERN}\\s+is\\s+(?:keyof\\s+)?${SIMPLE_TYPE_PATTERN}))?\\s*=>`,
   'g'
 )
+const RE_ARROW_FUNCTION_PARAMETERS_OPEN = new RegExp(`\\b(?:const|let|var)\\s+${IDENTIFIER_PATTERN}\\s*=\\s*(?:async\\s+)?\\(`, 'g')
+const RE_TYPED_PARAMETER = new RegExp(`\\s*(?:\\.\\.\\.)?${IDENTIFIER_PATTERN}\\??\\s*:\\s*(${SIMPLE_TYPE_PATTERN})(?=\\s*(?:=(?!>)|,|\\)))`, 'dy')
+const RE_PARAMETER_DEFAULT_START = /\s*=(?!>)/y
+const RE_RETURN_TYPE_AFTER_PARAMETERS = new RegExp(`\\)\\s*:\\s*(${SIMPLE_TYPE_PATTERN})(?=\\s*=>)`, 'dy')
+const RE_STRING_LITERAL = /'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/y
 const RE_DESTRUCTURED_ARROW_FUNCTION_TYPES = new RegExp(
   `[}\\]]\\s*:\\s*(${SIMPLE_TYPE_PATTERN})\\s*\\)\\s*(?::\\s*(${SIMPLE_TYPE_PATTERN}))?\\s*=>`,
   'g'
@@ -579,9 +584,77 @@ const getObjectTypePrimitiveOffsets = (line) => {
   return offsets
 }
 
+const matchAt = (regex, line, index) => {
+  regex.lastIndex = index
+  return regex.exec(line)
+}
+
+/**
+ * Adds the types of arrow function parameters when at least one parameter has
+ * a default value, such as `(init: readonly number[] = [1, 0]) => {}`. Default
+ * values can be arbitrary expressions, so they are skipped by bracket depth.
+ * @param {string} line
+ * @param {Map<number, number>} offsets
+ */
+const addDefaultParameterTypeOffsets = (line, offsets) => {
+  for (const match of line.matchAll(RE_ARROW_FUNCTION_PARAMETERS_OPEN)) {
+    const types = []
+    let hasDefaultValue = false
+    let isParameterStart = true
+    let depth = 0
+    let i = match.index + match[0].length
+    while (i < line.length) {
+      if (isParameterStart) {
+        isParameterStart = false
+        const parameter = matchAt(RE_TYPED_PARAMETER, line, i)
+        if (parameter) {
+          types.push(parameter)
+          i += parameter[0].length
+          hasDefaultValue ||= matchAt(RE_PARAMETER_DEFAULT_START, line, i) !== null
+          continue
+        }
+      }
+      const char = line[i]
+      if (char === "'" || char === '"' || char === '`') {
+        const string = matchAt(RE_STRING_LITERAL, line, i)
+        if (!string) {
+          break
+        }
+        i += string[0].length
+        continue
+      }
+      if (char === '(' || char === '[' || char === '{') {
+        depth++
+      } else if (char === ')' && depth === 0) {
+        const returnType = matchAt(RE_RETURN_TYPE_AFTER_PARAMETERS, line, i)
+        if (returnType) {
+          types.push(returnType)
+        }
+        break
+      } else if (char === ')' || char === ']' || char === '}') {
+        depth--
+      } else if (depth === 0 && char === ',') {
+        isParameterStart = true
+      } else if (depth === 0 && char === '=' && line[i + 1] !== '>') {
+        hasDefaultValue = true
+      }
+      i++
+    }
+    if (hasDefaultValue) {
+      for (const type of types) {
+        addTypeOffsets(offsets, type[1], type.indices[1][0])
+      }
+    }
+  }
+}
+
 const getArrowFunctionTypeOffsets = (line) => {
   const offsets = new Map()
-  if (!line.includes(':') || !line.includes('=>')) {
+  if (!line.includes(':')) {
+    return offsets
+  }
+  addDefaultParameterTypeOffsets(line, offsets)
+  if (!line.includes('=>')) {
     return offsets
   }
   for (const match of line.matchAll(RE_ARROW_FUNCTION_RETURN_TYPE)) {
